@@ -50,7 +50,7 @@ As pastas separam o material ideal de cada peça. As de `stl/PLA/` também saem 
 | `engrenagem_64T_m0.3_2_media.stl` | 3 | **versão 2 (média)**: 2 furos de marca |
 | `engrenagem_64T_m0.3_3_folgada.stl` | 3 | **versão 3 (folgada)**: 3 furos de marca |
 
-As três encaixam nos 6 pinos do aro e apoiam na aba dele. O EVA-RT usa uma engrenagem comprada; estas foram desenhadas para o aro dele. Elas mudam só na folga dos dentes. **Com o pinhão medido, bastam 4, de 2 versões** (2 de cada), numa leva só. Qual par imprimir depende da medida do pinhão (ver "Antes da resina, medir o pinhão"). Sem a medida, imprima as 9 (3 de cada versão): a resina cura a camada inteira de uma vez, então 9 peças levam o mesmo tempo que uma e gastam ~4 ml. No teste das caixas você fica com a versão mais justa que gira solta, e o resto vira reserva. Por que três versões: ver "Teste das caixas".
+As três encaixam nos 6 pinos do aro e apoiam na aba dele. O EVA-RT usa uma engrenagem comprada; estas foram desenhadas para o aro dele. Elas mudam só na folga dos dentes. **Com o pinhão medido, bastam 4, de 2 versões** (2 de cada), numa leva só. Qual par imprimir depende da medida do pinhão (ver "Antes da resina, medir o pinhão"). Sem a medida, use o par das versões 2 e 3, que serve para os dois pinhões (~1,6 ml de resina, mais os suportes). A resina cura a camada inteira de uma vez, então o número de peças não muda o tempo de impressão; as 9 (3 de cada versão, ~4 ml) só valem para quem quer todas as folgas. No teste das caixas você fica com a versão mais justa que gira solta, e o resto vira reserva. Por que três versões: ver "Teste das caixas".
 
 Origem: presilhas, patins, bloco, placa de sucção e engrenagem são adaptações; o resto é do EVA-RT como está. Do EVA-RT, não entram: `sensor_sledge.stl` (barra VISION), `barilla_clamp.stl` (rasgo de 1,0 mm), `suction_base.stl` e `barilla_connection.stl` (substituídas pelas adaptadas).
 
@@ -91,7 +91,7 @@ Vale começar por elas. São as peças com os encaixes mais críticos (motor Ø1
 |---|---|---|---|
 | 1. Teste de medidas (curta) | PETG | `gearbox.stl`, `impeller_base_2.stl`, 1 `wheel_rim.stl`, 2 `bead.stl`, 1 `presilha_vareta_tras_base1.6.stl`, 1 `presilha_vareta_frente_asa.stl`, 1 `patim_v1_direito_barra1.6.stl` | motor 1020 firme na caixa e na carcaça, sem trincar; M2 passando, inclusive no furo do eixo da caixa (Ø2,0); rolamentos 692ZZ firmes no aro e pneu montado; patim na ponta da barra V1; vareta (ou broca de 3 mm) passando nas presilhas. Se algum furo sair fora, ajustar a compensação de furos (*hole/XY compensation*) do fatiador antes da 2 |
 | 2. Todo o resto | PETG | `gabarito_base_teste.stl`, `impeller_base_1.stl`, `placa_succao_rebaixo.stl`, 2 `impeller_fan.stl` (1 de reserva), `gearbox_esquerdo_espelhado.stl`, 1 `wheel_rim.stl`, 2 `bead.stl`, `battery_holder.stl`, 1 `presilha_vareta_tras_base1.6.stl`, 1 `presilha_vareta_frente_asa.stl`, 1 `patim_v1_direito_barra1.6.stl` (reserva), 2 `patim_v1_esquerdo_barra1.6.stl` (1 de reserva), 2 `bloco_transversal_asa.stl` | — |
-| R. Engrenagens | resina | 4 de uma vez, de 2 versões conforme a medida do pinhão (ou as 9, se não der para medir). Pode rodar em paralelo com a 2 | antes: medir o pinhão (abaixo). Depois: engrenagem entrando nos pinos do aro e apoiando na aba |
+| R. Engrenagens | resina | 4 de uma vez, de 2 versões conforme a medida do pinhão (sem medir, as versões 2 e 3). Pode rodar em paralelo com a 2 | antes: medir o pinhão (abaixo). Depois: engrenagem entrando nos pinos do aro e apoiando na aba |
 
 **Arquivos prontos, um por impressão**, em [`mesas/`](mesas/), com as peças já posicionadas e na posição de impressão:
 
@@ -102,7 +102,7 @@ Vale começar por elas. São as peças com os encaixes mais críticos (motor Ø1
 | `mesas/mesa_unica_PETG.3mf` | a 1 e a 2 juntas, para impressora bem calibrada | 152 × 152 mm |
 | `mesas/resina_4_engrenagens_versoes_1_e_2.stl` | pinhão de ~3,8 mm: 2 da versão 1 (fileira de cima) e 2 da versão 2 | 44 × 44 mm |
 | `mesas/resina_4_engrenagens_versoes_2_e_3.stl` | pinhão de ~3,9 a 4,0 mm: 2 da versão 2 (fileira de cima) e 2 da versão 3 | 44 × 44 mm |
-| `mesas/resina_9_engrenagens.stl` | sem medir o pinhão: as 9 engrenagens, com a versão 1 na fileira de cima, a 2 na do meio e a 3 na de baixo | 68 × 68 mm |
+| `mesas/resina_9_engrenagens.stl` | as 9 engrenagens (não é preciso: sem medir, o par 2 e 3 serve), com a versão 1 na fileira de cima, a 2 na do meio e a 3 na de baixo | 68 × 68 mm |
 
 ![Mesas](conferencia/mesas.png)
 
@@ -127,7 +127,7 @@ Vale começar por elas. São as peças com os encaixes mais críticos (motor Ø1
 
 - Em cada par, a versão mais folgada gira solta em todos os casos da conferência 2D (resina engordando até 0,03 mm por face e caixa até 0,1 mm mais curta). A mais justa engrena melhor se a impressora acertar a medida.
 - Na divisa (3,86–3,87 mm), use o arquivo das versões 2 e 3.
-- Sem paquímetro, imprima as 9 (`mesas/resina_9_engrenagens.stl`).
+- Sem paquímetro, imprima o arquivo das versões 2 e 3. Com o pinhão sem deslocamento, a versão 2 gira solta em todos os casos da conferência, e com o de +0,33 a 3 gira. O par 1 e 2 só engrena um pouco melhor com o pinhão de ~3,82 mm se a impressora acertar a medida.
 
 **Roteiro até a placa chegar (5 dias):**
 

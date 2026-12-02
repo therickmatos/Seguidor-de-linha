@@ -71,7 +71,7 @@ Origem: presilhas, patins, bloco, placa de sucção e engrenagem são adaptaçõ
 - Placa de sucção: o fundo do rebaixo (0,2 mm) é a primeira camada, e a placa sai com ~0,6 mm.
 - **Resina (engrenagens):**
   - Antes de imprimir, conferir o pinhão (ver "Primeira impressão").
-  - Deitada, com a face paralela à mesa, sobre suportes finos a ~3 mm da mesa. Os suportes vão numa face só, no anel entre o furo central e os pinos, nunca nos dentes.
+  - Deitada, com a face paralela à mesa, sobre suportes finos a ~3 mm da mesa. Os suportes vão numa face só, espalhados pela face inteira, porque a primeira camada da engrenagem é o disco todo: entre os furos dos pinos e no anel entre os pinos e o pé dos dentes (uns 15 por engrenagem). Nunca nos dentes.
   - Não imprimir direto na mesa: as primeiras camadas recebem exposição longa e engordam os dentes. Também não inclinar, porque os suportes cairiam nos dentes.
   - As duas faces são iguais. A face dos suportes vai virada para a caixa, onde sobram 0,75 mm; lixar os toquinhos rente.
   - Camada de 0,05 mm. Se tiver resina tipo ABS ou *tough*, prefira; a comum é mais quebradiça, mas aguenta o 1020.

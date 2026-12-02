@@ -15,7 +15,7 @@ Peças do EVA-RT (© EXOTIC TEAM MX, AGPL-3.0) adaptadas à placa encomendada, *
 A análise do suporte da barra está em [`SUPORTE_BARRA_V1.md`](SUPORTE_BARRA_V1.md). Os STL são gerados por `ferramentas/pecas_3d/gerar_pecas.py`. Os do EVA-RT são cópias de `referencias/eva-rt/3d_models/`; a carcaça e as caixas de redução só foram giradas para a posição de impressão.
 
 ## O que imprimir
-As pastas separam o material ideal de cada peça. As de `stl/PLA/` também saem em PETG, e assim tudo cabe em três mesas de PETG e uma leva de resina (ver "Primeira impressão"). O motivo de cada filamento está em "Por que as peças mudaram".
+As pastas separam o material ideal de cada peça. Para imprimir tudo num dia, a escolha de 02/12/2026 foi tudo em PLA, em três mesas, mais uma leva de resina (ver "Primeira impressão", com o que observar no PLA). O motivo de cada filamento está em "Por que as peças mudaram".
 
 **`stl/PETG/`** (peças sob aperto de parafuso ou perto de motor):
 
@@ -63,7 +63,8 @@ Origem: presilhas, patins, bloco, placa de sucção e engrenagem são adaptaçõ
   - O aro tem um degrau interno (do furo de Ø11 para o alojamento de Ø6,2 do rolamento) e uma aba de 1,75 mm no topo. Imprime sem suporte, mas a borda de baixo do alojamento pode cair um pouco: conferir o rolamento.
   - Patim, presilhas e bloco têm o furo da vareta na vertical. O assento das presilhas e o rebaixo do bloco também saem sem suporte.
 - Bico de 0,4 mm, camada de 0,16 mm com a primeira de 0,2 mm, 3 perímetros ou mais, 100% de preenchimento.
-- PETG:
+- PLA (escolha de 02/12/2026): temperatura do fabricante (~205–215 °C), mesa a ~60 °C, ventilador a 100% a partir da 2ª camada e tempo mínimo de camada de ~8 s. Brim e Z-hop na mesa 1 (ver "Primeira impressão").
+- PETG (o material ideal das peças de `stl/PETG/`, para uma reimpressão):
   - filamento seco e retração bem ajustada: fio solto desbalanceia a hélice e fecha o furo da vareta;
   - em PEI liso, passar cola bastão como separador, porque o PETG gruda demais e arranca a superfície;
   - ventilador da peça em 30–50%, parede externa devagar (~20–25 mm/s) e tempo mínimo por camada de ~10 s. Como as peças são pequenas, imprimir várias juntas também dá tempo de esfriar;
@@ -85,38 +86,45 @@ Origem: presilhas, patins, bloco, placa de sucção e engrenagem são adaptaçõ
 ## Primeira impressão: ventoinha e motores
 Vale começar por elas. São as peças com os encaixes mais críticos (motor Ø10,18, eixo Ø2,0, rolamento Ø6,19, cubo da hélice). Imprimindo antes, um problema de medida aparece cedo, e dá para filmar a ventoinha e as caixas funcionando, montadas na placa (ou no `gabarito_base_teste.stl`, se a placa não tiver chegado).
 
-**Impressões: três mesas de PETG e uma leva de resina** (refeitas em 02/12/2026 para imprimir tudo num dia). Ficou de fora o `gabarito_base_teste.stl`: ele é só uma base de teste para antes de a placa chegar, e sozinho levaria quase 1 h. Se precisar dele, imprima à parte.
+**Impressões: três mesas de PLA e uma leva de resina** (refeitas em 02/12/2026 para imprimir tudo num dia, no maker). O Erick escolheu PLA para todas as peças. O PETG continua sendo o ideal nas peças da pasta `stl/PETG/` (ver "Por que as peças mudaram"); o que observar no PLA está logo abaixo. Ficou de fora o `gabarito_base_teste.stl`: ele é só uma base de teste para antes de a placa chegar, e sozinho levaria quase 1 h. Se precisar dele, imprima à parte.
 
 | Impressão | Material | Peças | Tempo (perfil moderado) | Conferir |
 |---|---|---|---|---|
-| 1. Peças pequenas e tampa do motor (primeiro) | PETG | `impeller_base_2.stl` (tampa do motor da ventoinha), 2 presilhas de cada tipo, 4 patins (2 de cada lado, 1 de cada é reserva), 2 blocos da transversal, 4 buchas (`bead.stl`), 1 apoio da bateria | ~50 min, 4,0 g | motor 1020 firme na tampa, sem trincar (o furo é o mesmo das caixas, Ø10,18); M2 passando nos furos das presilhas, dos patins e das buchas; patim na ponta da barra V1; vareta (ou broca de 3 mm) passando nas presilhas e no bloco. Se algum furo sair fora, ajustar a compensação de furos (*hole/XY compensation*) do fatiador antes da 3 |
-| 2. Hélice (sozinha) | PETG | `impeller_fan.stl` | ~25 min, 2,7 g | hélice girando sem bater e sem fio solto. Se vibrar, imprima o mesmo arquivo de novo |
-| 3. Caixas, aros e carcaça | PETG | as 2 caixas de redução, os 2 aros (`wheel_rim.stl`), `impeller_base_1.stl` e a placa de sucção | ~2 h 10 min, 12,4 g | motor firme nas caixas; rolamentos 692ZZ firmes no aro e pneu montado; carcaça assentando na placa de sucção |
+| 1. Peças pequenas e tampa do motor (primeiro) | PLA | `impeller_base_2.stl` (tampa do motor da ventoinha), 2 presilhas de cada tipo, 4 patins (2 de cada lado, 1 de cada é reserva), 2 blocos da transversal, 4 buchas (`bead.stl`), 1 apoio da bateria | ~50 min, 3,9 g | motor 1020 firme na tampa, sem trincar (o furo é o mesmo das caixas, Ø10,18); M2 passando nos furos das presilhas, dos patins e das buchas; patim na ponta da barra V1; vareta (ou broca de 3 mm) passando nas presilhas e no bloco. Se algum furo sair fora, ajustar a compensação de furos (*hole/XY compensation*) do fatiador antes da 3 |
+| 2. Hélice (sozinha) | PLA | `impeller_fan.stl` | ~25 min, 2,6 g | hélice girando sem bater e sem fio solto. Se vibrar, imprima o mesmo arquivo de novo |
+| 3. Caixas, aros e carcaça | PLA | as 2 caixas de redução, os 2 aros (`wheel_rim.stl`), `impeller_base_1.stl` e a placa de sucção | ~2 h 5 min, 12,1 g | motor firme nas caixas; rolamentos 692ZZ firmes no aro e pneu montado; carcaça assentando na placa de sucção |
 | R. Engrenagens | resina | 4 de uma vez, de 2 versões conforme a medida do pinhão (sem medir, as versões 2 e 3). Pode rodar em paralelo | — | antes: medir o pinhão (abaixo). Depois: engrenagem entrando nos pinos do aro e apoiando na aba |
 
-Total em PETG: ~3 h 25 min e ~19 g, fatiado no PrusaSlicer com bico de 0,4, camada de 0,16, 100% de preenchimento, perímetro externo a 25 mm/s e mínimo de 10 s por camada. Numa impressora rápida, sai em menos tempo.
+Total em PLA: ~3 h 20 min e ~19 g, fatiado no PrusaSlicer com bico de 0,4, camada de 0,16, 100% de preenchimento, perímetro externo a 30 mm/s, ventilador a 100% e mínimo de 8 s por camada. Numa impressora rápida, sai em menos tempo.
 
-**Por que essas três mesas.** No PETG, cada camada precisa de ~10 s para esfriar antes da próxima. Fatiando peça por peça:
+**Por que essas três mesas.** Cada camada precisa de alguns segundos para esfriar antes da próxima: ~8 s no PLA, com o ventilador a 100%, e ~10 s no PETG. As contas abaixo valem para os dois materiais. Fatiando peça por peça:
 - **Peças pequenas** (presilhas, patins, blocos, buchas, apoio da bateria): sozinhas, ficam com 1 a 7 s por camada, mesmo na velocidade mínima, e superaquecem. Juntas, uma dá tempo de camada à outra. Só o topo dos 4 patins (de 7 a 8,2 mm) cairia a ~2 s, e a tampa do motor, que é mais alta (9,5 mm), resolve isso. Elas ficam numa mesa só delas porque peças pequenas são as que mais falham: soltam da mesa ou são derrubadas pelo bico. Assim, uma falha não leva junto as caixas e os aros, e a mesa 1 é curta para refazer.
 - **Tampa do motor:** tem o mesmo furo do motor das caixas (Ø10,18). Com ela, a mesa 1 confere o encaixe do motor, os furos de M2 e o da vareta antes das peças grandes.
-- **Hélice:** sozinha, fica com ~14 s por camada, sem precisar desacelerar. Na mesa sozinha, o bico não viaja até outras peças, e fio solto é o que desbalanceia a hélice a ~50 mil rpm. A reserva é o mesmo arquivo, impresso de novo se precisar.
+- **Hélice:** sozinha, fica com ~13 s por camada, sem precisar desacelerar. Na mesa sozinha, o bico não viaja até outras peças, e fio solto é o que desbalanceia a hélice a ~50 mil rpm. A reserva é o mesmo arquivo, impresso de novo se precisar.
 - **Caixas, aros, carcaça e placa de sucção:** são as peças grandes e críticas (furo do motor, distância entre eixos, alojamento do rolamento, pinos da engrenagem). São 6, com bastante apoio na mesa e poucas ilhas por camada, então quase não há viagens nem fios. No topo do aro (aba e pinos) a camada cairia a ~8 s com ele sozinho lá em cima; com os dois aros e a carcaça, nenhuma fica abaixo de 11 s.
 - **Placa de sucção:** tem 4 camadas, e o que importa é a primeira (o fundo de 0,2 mm do rebaixo), que depende do nivelamento da mesa, não da companhia.
 
-Em todas as mesas, nenhuma camada fica abaixo de 10 s. A ordem 1 → 3 confere os furos numa mesa curta (~50 min) antes das peças grandes. A 2 roda a qualquer hora, por exemplo enquanto você confere a 1.
+Em PLA, nenhuma camada das três mesas fica abaixo de 9 s. A ordem 1 → 3 confere os furos numa mesa curta (~50 min) antes das peças grandes. A 2 roda a qualquer hora, por exemplo enquanto você confere a 1.
 
 Cuidados na mesa 1:
 - Ligue um *brim* de ~3 mm só nos blocos da transversal e nos patins (configuração por objeto no fatiador). São as peças mais altas para o tamanho do apoio (o bloco tem 7,9 mm de altura sobre 25 mm²), e as que o bico derruba com mais facilidade.
-- Ligue o *Z-hop* (levantar o bico na retração) e "evitar cruzar perímetros" (*avoid crossing perimeters*), e ajuste bem a retração do PETG.
-- As buchas (`bead.stl`) têm o ressalto de Ø3,15 com parede de 0,5 mm em volta do furo do M2: é a peça mais difícil para bico de 0,4. Se der, imprima as 4 também na resina, junto das engrenagens (o `stl/PLA/bead.stl` serve como está). As de PETG ficam de reserva.
+- Ligue o *Z-hop* (levantar o bico na retração) e "evitar cruzar perímetros" (*avoid crossing perimeters*).
+- As buchas (`bead.stl`) têm o ressalto de Ø3,15 com parede de 0,5 mm em volta do furo do M2: é a peça mais difícil para bico de 0,4. Se der, imprima as 4 também na resina, junto das engrenagens (o `stl/PLA/bead.stl` serve como está). As de PLA ficam de reserva.
+
+**O que observar com tudo em PLA:**
+- **Calor:** o PLA amolece a ~55–60 °C, e as caixas, a tampa e o cubo da hélice ficam encostados em motor. Depois das primeiras corridas, encoste o dedo nos motores. Se não der para segurar, o motor pode afrouxar e o engrenamento sair do lugar: reimprima as caixas e a tampa em PETG quando der.
+- **Encaixe do motor:** o PLA é mais rígido e trinca em vez de ceder. Se o motor não entrar na tampa (mesa 1), lixe ou passe uma broca no furo em vez de forçar, e ajuste a compensação de furos antes da mesa 3.
+- **Parafusos:** apertar sem exagero o braço de 1 mm das presilhas e a placa de sucção, cujo fundo do rebaixo tem 0,2 mm. No PLA, eles trincam antes de avisar.
+- **Batidas:** o PLA é mais quebradiço. As reservas da mesa 1 (2 patins) servem para isso.
+- **Cola:** o cianoacrilato cola bem no PLA. A trava dos patins e das presilhas na vareta fica mais fácil que no PETG.
 
 **Arquivos prontos, um por impressão**, em [`mesas/`](mesas/), com as peças já posicionadas e na posição de impressão:
 
 | Arquivo | O que é | Ocupa |
 |---|---|---|
-| `mesas/mesa_1_pecas_pequenas_e_tampa_PETG.3mf` | impressão 1 (16 peças) | 54 × 60 mm |
-| `mesas/mesa_2_helice_PETG.3mf` | impressão 2 (a hélice) | 34 × 34 mm |
-| `mesas/mesa_3_caixas_aros_e_carcaca_PETG.3mf` | impressão 3 (6 peças) | 103 × 104 mm |
+| `mesas/mesa_1_pecas_pequenas_e_tampa_PLA.3mf` | impressão 1 (16 peças) | 54 × 60 mm |
+| `mesas/mesa_2_helice_PLA.3mf` | impressão 2 (a hélice) | 34 × 34 mm |
+| `mesas/mesa_3_caixas_aros_e_carcaca_PLA.3mf` | impressão 3 (6 peças) | 103 × 104 mm |
 | `mesas/resina_4_engrenagens_versoes_1_e_2.stl` | pinhão de ~3,8 mm: 2 da versão 1 (fileira de cima) e 2 da versão 2 | 44 × 44 mm |
 | `mesas/resina_4_engrenagens_versoes_2_e_3.stl` | pinhão de ~3,9 a 4,0 mm: 2 da versão 2 (fileira de cima) e 2 da versão 3 | 44 × 44 mm |
 | `mesas/resina_9_engrenagens.stl` | as 9 engrenagens (não é preciso: sem medir, o par 2 e 3 serve), com a versão 1 na fileira de cima, a 2 na do meio e a 3 na de baixo | 68 × 68 mm |
@@ -126,7 +134,7 @@ Cuidados na mesa 1:
 - Abra o arquivo no fatiador e imprima: não é preciso girar nem arranjar nada.
   - Os 3MF abrem no PrusaSlicer, OrcaSlicer, Bambu Studio e Cura, com cada peça como objeto separado e nomeado. Se o fatiador avisar que o 3MF veio de outro programa, é normal: só a geometria importa.
   - As posições são para uma mesa de 180 × 180 mm, com o grupo no centro. Numa mesa maior, se o grupo cair fora do centro, selecione tudo e centralize, sem rearranjar.
-  - Confira no fatiador o tempo mínimo de camada (*minimum layer time* / *slow down if layer print time is below*) em ~10 s.
+  - Escolha o perfil de PLA do fatiador e confira o tempo mínimo de camada (*minimum layer time* / *slow down if layer print time is below*) em ~8 s, com o ventilador a 100%.
 - No fatiador da resina, o STL abre como 4 (ou 9) peças: levante ~3 mm e ponha os suportes como em "Configuração de impressão".
 - Se alguma peça mudar, o `gerar_pecas.py` refaz os arquivos de `mesas/`.
 - A hélice não depende da solução do cubo (ver abaixo): ela muda a montagem, não o STL.

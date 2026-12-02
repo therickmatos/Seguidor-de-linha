@@ -531,8 +531,10 @@ MESAS = MECANICA / "mesas"
 LADO_MESA = 170.0          # cabe numa mesa de 180 x 180 mm, com margem
 CENTRO_MESA = 90.0
 VAO_MESA = 6.0             # entre pecas: o PETG puxa fio
-# Tres mesas de PETG (02/12/2026), agrupadas pela altura e pelo tempo de camada. Com o
-# minimo de ~10 s por camada (o PETG precisa esfriar), fatiado peca por peca:
+# Tres mesas (02/12/2026), impressas em PLA (escolha do Erick, para imprimir tudo num dia;
+# o material ideal de cada peca continua sendo o da pasta em stl/), agrupadas pela altura
+# e pelo tempo de camada. Com o minimo de ~8 s por camada no PLA (~10 s no PETG), fatiado
+# peca por peca (as contas valem para os dois):
 #   - sozinhas, as pecas pequenas (presilhas, patins, blocos, buchas, apoio da bateria)
 #     ficam com 1 a 7 s por camada mesmo na velocidade minima: superaquecem. Juntas, uma
 #     da tempo de camada a outra; so o topo dos 4 patins (z 7-8,2) cai a ~2 s, e a tampa
@@ -562,9 +564,9 @@ MESA_3 = {"PETG/gearbox.stl": 1, "PETG/gearbox_esquerdo_espelhado.stl": 1, "PLA/
 #   pinhao com deslocamento de ate +0,33 (~3,87 a 4,05 mm): versoes 2 e 3
 RESINA_COM_PINHAO_MEDIDO = [(1, 2), (2, 3)]
 MESAS_FDM = {
-    "mesa_1_pecas_pequenas_e_tampa_PETG": MESA_1,
-    "mesa_2_helice_PETG": MESA_2,
-    "mesa_3_caixas_aros_e_carcaca_PETG": MESA_3,
+    "mesa_1_pecas_pequenas_e_tampa_PLA": MESA_1,
+    "mesa_2_helice_PLA": MESA_2,
+    "mesa_3_caixas_aros_e_carcaca_PLA": MESA_3,
 }
 
 

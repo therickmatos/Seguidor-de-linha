@@ -534,19 +534,26 @@ VAO_MESA = 6.0             # entre pecas: o PETG puxa fio
 # Tres mesas de PETG (02/12/2026), agrupadas pela altura e pelo tempo de camada. Com o
 # minimo de ~10 s por camada (o PETG precisa esfriar), fatiado peca por peca:
 #   - sozinhas, as pecas pequenas (presilhas, patins, blocos, buchas, apoio da bateria)
-#     ficam com 1 a 7 s por camada mesmo na velocidade minima: superaquecem. Vao juntas;
+#     ficam com 1 a 7 s por camada mesmo na velocidade minima: superaquecem. Juntas, uma
+#     da tempo de camada a outra; so o topo dos 4 patins (z 7-8,2) cai a ~2 s, e a tampa
+#     do motor (impeller_base_2, 9,5 mm) resolve. Ficam numa mesa so delas: pecas
+#     pequenas sao as que mais falham (soltam da mesa, sao derrubadas pelo bico), e
+#     assim uma falha nao leva junto as caixas e os aros;
+#   - a tampa do motor tem o mesmo furo do motor das caixas (O10,18): a mesa 1 confere o
+#     encaixe do motor, os furos de M2 e o da vareta antes das pecas grandes;
 #   - a helice e as caixas ficam acima de 10 s por camada sozinhas. A helice vai sozinha,
 #     sem viagens para outras pecas (fio solto nela desbalanceia a ~50 mil rpm);
-#   - no topo do aro (aba e pinos da engrenagem) a camada cai a ~8 s: os dois aros vao
-#     juntos, com a carcaca, para nenhum terminar sozinho no alto da mesa.
-# Ordem: a 1 primeiro (encaixe do motor e da vareta, furos de M2); com a medida conferida,
-# a 3 (alojamento do rolamento); a 2 a qualquer hora.
-MESA_1 = {"PETG/gearbox.stl": 1, "PETG/gearbox_esquerdo_espelhado.stl": 1, "PETG/impeller_base_2.stl": 1,
+#   - as pecas grandes e criticas (caixas, aros, carcaca, placa de succao) vao juntas,
+#     poucas e com bastante apoio na mesa. No topo do aro (aba e pinos) a camada cai a
+#     ~8 s sozinho: com os dois aros e a carcaca, nenhuma fica abaixo de 11 s.
+# Ordem: a 1 primeiro; com os furos conferidos, a 3; a 2 a qualquer hora.
+MESA_1 = {"PETG/impeller_base_2.stl": 1,
           "PETG/presilha_vareta_tras_base1.6.stl": 2, "PETG/presilha_vareta_frente_asa.stl": 2,
           "PETG/patim_v1_direito_barra1.6.stl": 2, "PETG/patim_v1_esquerdo_barra1.6.stl": 2,
           "PETG/bloco_transversal_asa.stl": 2, "PLA/bead.stl": 4, "PLA/battery_holder.stl": 1}
 MESA_2 = {"PETG/impeller_fan.stl": 1}
-MESA_3 = {"PLA/wheel_rim.stl": 2, "PETG/impeller_base_1.stl": 1, "PETG/placa_succao_rebaixo.stl": 1}
+MESA_3 = {"PETG/gearbox.stl": 1, "PETG/gearbox_esquerdo_espelhado.stl": 1, "PLA/wheel_rim.stl": 2,
+          "PETG/impeller_base_1.stl": 1, "PETG/placa_succao_rebaixo.stl": 1}
 # Engrenagens para o pinhao de latao ja medido (ver "Antes da resina" no guia): a versao
 # mais folgada do par gira solta em todos os casos da conferencia 2D (engorde da resina de
 # ate 0,03 mm por face, caixa ate 0,1 mm mais curta); a mais justa da o melhor engrenamento
@@ -555,9 +562,9 @@ MESA_3 = {"PLA/wheel_rim.stl": 2, "PETG/impeller_base_1.stl": 1, "PETG/placa_suc
 #   pinhao com deslocamento de ate +0,33 (~3,87 a 4,05 mm): versoes 2 e 3
 RESINA_COM_PINHAO_MEDIDO = [(1, 2), (2, 3)]
 MESAS_FDM = {
-    "mesa_1_caixas_e_pecas_pequenas_PETG": MESA_1,
+    "mesa_1_pecas_pequenas_e_tampa_PETG": MESA_1,
     "mesa_2_helice_PETG": MESA_2,
-    "mesa_3_aros_e_carcaca_PETG": MESA_3,
+    "mesa_3_caixas_aros_e_carcaca_PETG": MESA_3,
 }
 
 

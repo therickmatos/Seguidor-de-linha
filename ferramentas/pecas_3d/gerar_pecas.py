@@ -682,6 +682,13 @@ def montar_mesas():
         itens = arranjar(pecas)
         v = np.vstack([it[1] for it in itens])
         gravar_3mf(itens, MESAS / f"{nome}.3mf", nome)
+        # a mesma mesa em STL (um arquivo so, com as pecas ja posicionadas), para fatiador
+        # ou maker que prefira STL
+        n0, fs = 0, []
+        for _, vi, fi in itens:
+            fs.append(fi + n0)
+            n0 += len(vi)
+        escrever_stl(np.vstack([vi for _, vi, _ in itens]), np.vstack(fs), MESAS / f"{nome}.stl", nome)
         print(f"  {nome}.3mf  {len(itens):2d} pecas  ocupa {np.ptp(v[:, 0]):.0f} x {np.ptp(v[:, 1]):.0f} mm "
               f"(x {v[:, 0].min():.0f}-{v[:, 0].max():.0f}, y {v[:, 1].min():.0f}-{v[:, 1].max():.0f})")
     # resina: uma versao por fileira (a de numero menor em cima). Todas as versoes, 3 de

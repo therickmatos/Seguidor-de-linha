@@ -122,9 +122,9 @@ Cuidados na mesa 1:
 
 | Arquivo | O que é | Ocupa |
 |---|---|---|
-| `mesas/mesa_1_pecas_pequenas_e_tampa_PLA.3mf` | impressão 1 (16 peças) | 54 × 60 mm |
-| `mesas/mesa_2_helice_PLA.3mf` | impressão 2 (a hélice) | 34 × 34 mm |
-| `mesas/mesa_3_caixas_aros_e_carcaca_PLA.3mf` | impressão 3 (6 peças) | 103 × 104 mm |
+| `mesas/mesa_1_pecas_pequenas_e_tampa_PLA.3mf` (ou `.stl`) | impressão 1 (16 peças) | 54 × 60 mm |
+| `mesas/mesa_2_helice_PLA.3mf` (ou `.stl`) | impressão 2 (a hélice) | 34 × 34 mm |
+| `mesas/mesa_3_caixas_aros_e_carcaca_PLA.3mf` (ou `.stl`) | impressão 3 (6 peças) | 103 × 104 mm |
 | `mesas/resina_4_engrenagens_versoes_1_e_2.stl` | pinhão de ~3,8 mm: 2 da versão 1 (fileira de cima) e 2 da versão 2 | 44 × 44 mm |
 | `mesas/resina_4_engrenagens_versoes_2_e_3.stl` | pinhão de ~3,9 a 4,0 mm: 2 da versão 2 (fileira de cima) e 2 da versão 3 | 44 × 44 mm |
 | `mesas/resina_9_engrenagens.stl` | as 9 engrenagens (não é preciso: sem medir, o par 2 e 3 serve), com a versão 1 na fileira de cima, a 2 na do meio e a 3 na de baixo | 68 × 68 mm |
@@ -133,6 +133,7 @@ Cuidados na mesa 1:
 
 - Abra o arquivo no fatiador e imprima: não é preciso girar nem arranjar nada.
   - Os 3MF abrem no PrusaSlicer, OrcaSlicer, Bambu Studio e Cura, com cada peça como objeto separado e nomeado. Se o fatiador avisar que o 3MF veio de outro programa, é normal: só a geometria importa.
+  - Cada mesa também tem um STL com as mesmas peças na mesma posição. O STL abre como um objeto só: para o brim só nos blocos e patins da mesa 1, separe em objetos (*split to objects*); ou use o 3MF.
   - As posições são para uma mesa de 180 × 180 mm, com o grupo no centro. Numa mesa maior, se o grupo cair fora do centro, selecione tudo e centralize, sem rearranjar.
   - Escolha o perfil de PLA do fatiador e confira o tempo mínimo de camada (*minimum layer time* / *slow down if layer print time is below*) em ~8 s, com o ventilador a 100%.
 - No fatiador da resina, o STL abre como 4 (ou 9) peças: levante ~3 mm e ponha os suportes como em "Configuração de impressão".

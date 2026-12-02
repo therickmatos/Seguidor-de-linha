@@ -96,9 +96,8 @@ GIRO_IMPRESSAO = {
 CABECA_PARA_BAIXO = [[1, 0, 0], [0, -1, 0], [0, 0, -1]]
 
 
-# engrenagens: as 3 versoes de VERSOES_ENGRENAGEM (nome_engrenagem); pinhao (NOME_PINHAO)
+# engrenagens: as 3 versoes de VERSOES_ENGRENAGEM (nome_engrenagem)
 RESINA = {f"engrenagem_64T_m0.3_{n}_{v}.stl" for n, v in ((1, "justa"), (2, "media"), (3, "folgada"))}
-RESINA |= {"pinhao_11T_m0.3.stl"}
 
 
 def destino(nome: str) -> Path:
@@ -449,76 +448,6 @@ def engrenagem_aro(n, e=ENGRENAGEM) -> Manifold:
 
 
 # ----------------------------------------------------------------------------
-# Pinhao de 11 dentes (resina), para o motor que veio sem pinhao
-# ----------------------------------------------------------------------------
-# Feito para as 3 versoes da engrenagem de 64 dentes, na distancia da gearbox.stl
-# (11,35 mm). Uma versao so: a escolha da folga continua sendo a da engrenagem.
-#   x = +0,33: a distancia sem folga da caixa (11,346) e sem rebaixo de corte no pe
-#   folga_dente: dente 0,10 mm mais fino no primitivo, porque o pinhao de resina tambem
-#       engorda (o de latao nao engordava)
-#   fundo_extra: pe 0,05 mm mais fundo, para a ponta da 64T com a caixa mais curta
-#   corte_ponta: ponta 0,06 mm mais baixa, para o fundo da 64T com a caixa mais curta (e
-#       para a ponta nao ficar fina demais para a resina: ~0,1 mm)
-#   r_ponta_crem: raio da ponta da cremalheira que gera o perfil. O pe sai arredondado
-#       (trocoide), e nao em quina viva como em perfil_engrenagem(): e onde o dente quebra
-#   largura: 3,25 mm para 2,0 mm de engrenagem. Com a face de dentro do pinhao rente a
-#       face da caixa, sobra +-0,5 mm para cada lado (por fora, o limite e o pneu)
-#   d_furo: furo-guia. Passar a broca do diametro do eixo do motor (medir o eixo)
-#   chanfro: nas pontas dos dentes, nas duas faces (entrada da engrenagem)
-PINHAO = dict(z=11, m=0.3, alfa=20.0, x=0.33, folga_dente=0.10, fundo_extra=0.05, corte_ponta=0.06,
-              r_ponta_crem=0.12, largura=3.25, d_furo=0.9, chanfro=0.15)
-NOME_PINHAO = "pinhao_11T_m0.3.stl"
-
-
-def perfil_pinhao(p=PINHAO, passo_phi=0.0025):
-    """Contorno do pinhao gerado por uma cremalheira (como no corte por fresa caracol):
-    flanco evolvente e pe em trocoide. A cremalheira tem o dente mais largo que o passo/2
-    pela folga_dente, a ponta 1,25 m + fundo_extra abaixo da linha de referencia e
-    raio r_ponta_crem; a linha de referencia fica x*m acima do primitivo. Ela rola
-    +-0,9 rad sobre o pinhao, o que corta o vao de cima por inteiro, e o vao e copiado
-    nos z vaos. O dente 0 fica no eixo +x, como em perfil_engrenagem()."""
-    from shapely import affinity
-    from shapely.geometry import Point, Polygon
-    from shapely.ops import unary_union
-    z, m, a = p["z"], p["m"], np.radians(p["alfa"])
-    passo, rp = np.pi * m, m * z / 2
-    y_ref = rp + p["x"] * m
-    h, H = 1.25 * m + p["fundo_extra"], 1.4 * m
-    w = passo / 2 + p["folga_dente"]
-    t = np.tan(a)
-    dente = Polygon([(-w / 2 + h * t, y_ref - h), (w / 2 - h * t, y_ref - h),
-                     (w / 2 + H * t, y_ref + H), (-w / 2 - H * t, y_ref + H)])
-    rho = p["r_ponta_crem"]
-    dente = dente.buffer(-rho, join_style=1).buffer(rho, join_style=1)
-    crem = unary_union([affinity.translate(dente, (k + 0.5) * passo, 0) for k in range(-4, 4)])
-    vao = unary_union([affinity.rotate(affinity.translate(crem, -rp * phi, 0), -phi, origin=(0, 0),
-                                       use_radians=True)
-                       for phi in np.arange(-0.9, 0.9 + 1e-9, passo_phi)])
-    vaos = unary_union([affinity.rotate(vao, 2 * np.pi * k / z, origin=(0, 0), use_radians=True)
-                        for k in range(z)])
-    ra = rp + m * (1 + p["x"]) - p["corte_ponta"]
-    pin = Point(0, 0).buffer(ra, 1024).difference(vaos).simplify(0.0005)
-    pin = affinity.rotate(pin, -90, origin=(0, 0))          # dente do eixo +y para o +x
-    return np.asarray(pin.exterior.coords)[:-1]
-
-
-def raio_ponta_pinhao(p=PINHAO):
-    return p["m"] * p["z"] / 2 + p["m"] * (1 + p["x"]) - p["corte_ponta"]
-
-
-def pinhao(p=PINHAO) -> Manifold:
-    """Pinhao para resina, em pe (eixo em z): o perfil sai no plano da mesa, que e o
-    mais preciso na resina. Furo-guia passante e chanfro nas pontas dos dentes."""
-    L, c, ra = p["largura"], p["chanfro"], raio_ponta_pinhao(p)
-    g = poligono(perfil_pinhao(p)).extrude(L)
-    envolt = (Manifold.cylinder(c, ra - c, ra + 0.01)
-              + Manifold.cylinder(L - 2 * c, ra + 0.01).translate((0, 0, c))
-              + Manifold.cylinder(c, ra + 0.01, ra - c).translate((0, 0, L - c)))
-    g = g ^ envolt
-    return g - Manifold.cylinder(L + 2, p["d_furo"] / 2).translate((0, 0, -1))
-
-
-# ----------------------------------------------------------------------------
 # Saida
 # ----------------------------------------------------------------------------
 def malha(m: Manifold):
@@ -610,7 +539,6 @@ MESA_RESTO = {"PLA/gabarito_base_teste.stl": 1, "PETG/impeller_base_1.stl": 1, "
               "PLA/bead.stl": 2, "PLA/battery_holder.stl": 1, "PETG/presilha_vareta_tras_base1.6.stl": 1,
               "PETG/presilha_vareta_frente_asa.stl": 1, "PETG/patim_v1_direito_barra1.6.stl": 1,
               "PETG/patim_v1_esquerdo_barra1.6.stl": 2, "PETG/bloco_transversal_asa.stl": 2}
-N_PINHOES = 3              # 2 para as rodas + 1 de reserva
 MESAS_FDM = {
     "mesa_1_teste_PETG": MESA_TESTE,
     "mesa_2_resto_PETG": MESA_RESTO,
@@ -742,13 +670,6 @@ def montar_mesas():
             n0 += len(v)
     escrever_stl(np.vstack(vs), np.vstack(fs), MESAS / "resina_9_engrenagens.stl", "9 engrenagens 64T (3 versoes)")
     print("  resina_9_engrenagens.stl  9 engrenagens: fileira de cima versao 1, do meio 2, de baixo 3")
-    # pinhoes: numa fileira logo abaixo das engrenagens, para abrir os dois arquivos na mesma
-    # mesa sem sobrepor (2 para as rodas + 1 de reserva)
-    v, f = peca_na_origem(f"RESINA/{NOME_PINHAO}")
-    vs = [v + [CENTRO_MESA + (k - (N_PINHOES - 1) / 2) * 10.0, CENTRO_MESA - 24.0 - 21.0, 0] for k in range(N_PINHOES)]
-    fs = [f + k * len(v) for k in range(N_PINHOES)]
-    escrever_stl(np.vstack(vs), np.vstack(fs), MESAS / f"resina_{N_PINHOES}_pinhoes.stl", f"{N_PINHOES} pinhoes 11T")
-    print(f"  resina_{N_PINHOES}_pinhoes.stl  {N_PINHOES} pinhoes, numa fileira abaixo das engrenagens")
 
 
 def main():
@@ -778,7 +699,6 @@ def main():
     gravar_stl(gabarito_base(), destino("gabarito_base_teste.stl"), "gabarito da base (teste, PLA)")
     for n, v in VERSOES_ENGRENAGEM.items():
         gravar_stl(engrenagem_aro(n), destino(nome_engrenagem(n)), f"engrenagem 64T m0.3 versao {n} {v['nome']} (resina)")
-    gravar_stl(pinhao(), destino(NOME_PINHAO), "pinhao 11T m0.3 (resina)")
     # pecas do EVA-RT usadas como estao (as de GIRO_IMPRESSAO so giradas para imprimir)
     import shutil
     for nome in EVA_COMO_ESTAO:

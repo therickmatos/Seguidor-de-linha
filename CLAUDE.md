@@ -54,18 +54,14 @@ Seguidor de linha **RUSH - SATURN** para uma competição baseada no regulamento
 - O Erick tem só PLA e PETG (sem filamento com fibra de carbono). PETG nas peças sob aperto ou perto de motor; PLA nos aros. Tabela em `mecânica/README.md`.
 - Os STL ficam separados por material em `mecânica/stl/PETG/`, `mecânica/stl/PLA/` e `mecânica/stl/RESINA/`; quem decide a pasta são os conjuntos `PLA` e `RESINA` em `gerar_pecas.py`.
 - Todos os STL saem na posição de impressão, sem suporte. `stl/PLA/gabarito_base_teste.stl` é uma base de teste (contorno e furos do v12, asas cortadas) para montar a ventoinha e as caixas antes da placa.
-- **Em aberto:** o cubo da hélice tem furo de Ø3,4, e o eixo do 1020 tem 1,2 mm. Hipótese: pinhão 11T de latão prensado no eixo e cravado no cubo (o de resina não serve no cubo). Ver "Primeira impressão" em `mecânica/README.md`.
+- **Em aberto:** o cubo da hélice tem furo de Ø3,4, e o eixo do 1020 tem 1,2 mm. Hipótese: pinhão 11T prensado no eixo e cravado no cubo. Ver "Primeira impressão" em `mecânica/README.md`.
 - Rodas (18/11/2026):
   - pneu StickyMAX 22 mm da RoboCore (Ø22 × 15, furo de Ø12) no `wheel_rim.stl` do EVA-RT;
   - engrenagem de 64 dentes (módulo 0,3) impressa em resina, presa nos 6 pinos do aro (Ø3,09 × 2,0, raio 5,45). São 3 versões em `stl/RESINA/`, de justa a folgada, marcadas com 1, 2 ou 3 furos: imprimir 3 de cada na mesma leva e escolher no teste das caixas. Elas cobrem o deslocamento de perfil desconhecido do pinhão (0 ou +0,33; a caixa tem a distância sem folga para +0,33), o encolhimento do PETG e o engorde da resina. Antes da resina, o Erick confere o pinhão (11 dentes, ~3,8 ou ~4,0 mm no paquímetro);
   - eixo fixo = parafuso M2 × 30, com 2 buchas (`bead.stl`) por roda apertando o anel interno dos rolamentos;
   - distância entre o motor e o eixo na caixa: 11,35 mm (nominal 11,25).
-- Pinhão de resina (02/12/2026): `stl/RESINA/pinhao_11T_m0.3.stl`, para o caso de não haver pinhão de latão. 11 dentes, módulo 0,3, deslocamento +0,33, dente 0,10 mm mais fino (a resina engorda também o pinhão), pé gerado por cremalheira, 3,25 mm de comprimento e furo-guia de Ø0,9.
-  - Uma versão só, 3 cópias (2 + 1 de reserva): a folga continua sendo escolhida pela versão da engrenagem. Na conta 2D, alguma versão gira solta com engorde de até 0,03 mm por face e a caixa até 0,1 mm mais curta.
-  - O Erick mede o eixo do motor e fura com a broca desse diâmetro. Face de dentro rente à face da caixa (±0,5 mm). Cola em gel, para não escorrer até o mancal.
-  - Resistência no limite numa conta grosseira (~15–35 MPa no pé do dente, contra ~40–50 MPa da resina comum): serve para testes. O definitivo é o pinhão de latão.
 - Varetas: o Erick não tem as de carbono. **Não imprimir:** o esqui é o apoio da frente do robô (~0,5 N por vareta, em balanço de 54–63 mm), e a base fica a 0,6–0,8 mm da pista. Impressa em PETG, a vareta fletiria 3,5–5,5 mm e a base arrastaria; filamento com fibra de carbono não resolve (1,3–2,1 mm). Servem carbono (1 m basta), fibra de vidro maciça (0,17–0,26 mm) ou alumínio (agulha de tricô de alumínio de 3,0 mm, achada em armarinho, para não depender de encomenda); inox e barra roscada M3 servem, mas pesam 14–20 g. Tabela em `mecânica/README.md` ("Ferragens").
-- Impressão: duas mesas de PETG (uma de teste curta e o resto; as peças de `stl/PLA/` também saem em PETG) e uma leva de resina com as 9 engrenagens e os 3 pinhões. Os arquivos prontos ficam em `mecânica/mesas/`: 3MF com um objeto por peça, posicionados para uma mesa de 180 × 180 mm, e STL de resina com as 9 engrenagens e com os 3 pinhões. O `gerar_pecas.py` refaz esses arquivos (`MESA_TESTE`, `MESA_RESTO`).
+- Impressão: duas mesas de PETG (uma de teste curta e o resto; as peças de `stl/PLA/` também saem em PETG) e uma leva de resina com as 9 engrenagens. Os arquivos prontos ficam em `mecânica/mesas/`: 3MF com um objeto por peça, posicionados para uma mesa de 180 × 180 mm, e um STL com as 9 engrenagens. O `gerar_pecas.py` refaz esses arquivos (`MESA_TESTE`, `MESA_RESTO`).
 - Nada foi impresso nem testado fisicamente.
 
 ## Próximos passos

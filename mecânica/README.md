@@ -49,11 +49,8 @@ As pastas separam o material ideal de cada peça. As de `stl/PLA/` também saem 
 | `engrenagem_64T_m0.3_1_justa.stl` | 3 | engrenagem de 64 dentes, módulo 0,3, 2 mm, **versão 1 (justa)**: 1 furo de marca entre os pinos |
 | `engrenagem_64T_m0.3_2_media.stl` | 3 | **versão 2 (média)**: 2 furos de marca |
 | `engrenagem_64T_m0.3_3_folgada.stl` | 3 | **versão 3 (folgada)**: 3 furos de marca |
-| `pinhao_11T_m0.3.stl` | 3 (2 + 1 de reserva) | pinhão de 11 dentes, módulo 0,3, 3,25 mm, furo-guia de Ø0,9, no lugar do pinhão de latão (ver "Pinhão de resina") |
 
 As três encaixam nos 6 pinos do aro e apoiam na aba dele. O EVA-RT usa uma engrenagem comprada; estas foram desenhadas para o aro dele. Elas mudam só na folga dos dentes. **Imprima as 9 juntas, numa leva só:** a resina cura a camada inteira de uma vez, então 9 peças levam o mesmo tempo que uma e gastam ~4 ml. No teste das caixas você fica com a versão mais justa que gira solta, e o resto vira reserva. Por que três: ver "Teste das caixas".
-
-O pinhão tem uma versão só: quem acerta a folga continua sendo a versão da engrenagem. Ele gasta ~0,025 ml e vai na mesma leva das engrenagens.
 
 Origem: presilhas, patins, bloco, placa de sucção e engrenagem são adaptações; o resto é do EVA-RT como está. Do EVA-RT, não entram: `sensor_sledge.stl` (barra VISION), `barilla_clamp.stl` (rasgo de 1,0 mm), `suction_base.stl` e `barilla_connection.stl` (substituídas pelas adaptadas).
 
@@ -72,15 +69,13 @@ Origem: presilhas, patins, bloco, placa de sucção e engrenagem são adaptaçõ
   - ventilador da peça em 30–50%, parede externa devagar (~20–25 mm/s) e tempo mínimo por camada de ~10 s. Como as peças são pequenas, imprimir várias juntas também dá tempo de esfriar;
   - temperatura do bico e da mesa: as do fabricante do filamento.
 - Placa de sucção: o fundo do rebaixo (0,2 mm) é a primeira camada, e a placa sai com ~0,6 mm.
-- **Resina (engrenagens e pinhões):**
-  - Com pinhão de latão comprado, conferir o pinhão antes de imprimir as engrenagens (ver "Primeira impressão"). Com o pinhão de resina, não há o que conferir: ele foi feito para estas engrenagens.
-  - Engrenagem deitada, com a face paralela à mesa, sobre suportes finos a ~3 mm da mesa. Os suportes vão numa face só, no anel entre o furo central e os pinos, nunca nos dentes.
-  - Pinhão em pé, como sai no STL (eixo na vertical, perfil dos dentes no plano da mesa), também a ~3 mm da mesa. Os suportes vão numa das faces, só no anel entre o furo e o pé dos dentes: 2 ou 3 suportes finos bastam. As duas faces são iguais.
+- **Resina (engrenagens):**
+  - Antes de imprimir, conferir o pinhão (ver "Primeira impressão").
+  - Deitada, com a face paralela à mesa, sobre suportes finos a ~3 mm da mesa. Os suportes vão numa face só, no anel entre o furo central e os pinos, nunca nos dentes.
   - Não imprimir direto na mesa: as primeiras camadas recebem exposição longa e engordam os dentes. Também não inclinar, porque os suportes cairiam nos dentes.
   - As duas faces são iguais. A face dos suportes vai virada para a caixa, onde sobram 0,75 mm; lixar os toquinhos rente.
   - Camada de 0,05 mm. Se tiver resina tipo ABS ou *tough*, prefira; a comum é mais quebradiça, mas aguenta o 1020.
   - Lavar bem entre os dentes, com escova macia no álcool isopropílico, e secar antes da pós-cura. Resina que sobra no vão do dente cura junto e trava o engrenamento.
-  - No pinhão, passar também um fio fino ou uma agulha no furo-guia, ainda no álcool: se a resina curar lá dentro, a broca não tem guia e sai torta.
   - Pós-cura no tempo do fabricante da resina, sem exagerar: em excesso, ela fica quebradiça.
 - Os furos de Ø2,0 e de Ø3,0 da vareta saem justos de propósito, como no original. Se a vareta não entrar, passar broca de 2 mm ou de 3 mm à mão. Como o furo das presilhas agora é fechado, a vareta tem de atravessar as duas presilhas e o bloco: alargar o furo só o bastante para ela deslizar com atrito.
 - Hélice: conferir se gira sem bater antes de dar potência. Se vibrar, imprimir de novo.
@@ -96,7 +91,7 @@ Vale começar por elas. São as peças com os encaixes mais críticos (motor Ø1
 |---|---|---|---|
 | 1. Teste de medidas (curta) | PETG | `gearbox.stl`, `impeller_base_2.stl`, 1 `wheel_rim.stl`, 2 `bead.stl`, 1 `presilha_vareta_tras_base1.6.stl`, 1 `presilha_vareta_frente_asa.stl`, 1 `patim_v1_direito_barra1.6.stl` | motor 1020 firme na caixa e na carcaça, sem trincar; M2 passando, inclusive no furo do eixo da caixa (Ø2,0); rolamentos 692ZZ firmes no aro e pneu montado; patim na ponta da barra V1; vareta (ou broca de 3 mm) passando nas presilhas. Se algum furo sair fora, ajustar a compensação de furos (*hole/XY compensation*) do fatiador antes da 2 |
 | 2. Todo o resto | PETG | `gabarito_base_teste.stl`, `impeller_base_1.stl`, `placa_succao_rebaixo.stl`, 2 `impeller_fan.stl` (1 de reserva), `gearbox_esquerdo_espelhado.stl`, 1 `wheel_rim.stl`, 2 `bead.stl`, `battery_holder.stl`, 1 `presilha_vareta_tras_base1.6.stl`, 1 `presilha_vareta_frente_asa.stl`, 1 `patim_v1_direito_barra1.6.stl` (reserva), 2 `patim_v1_esquerdo_barra1.6.stl` (1 de reserva), 2 `bloco_transversal_asa.stl` | — |
-| R. Engrenagens e pinhões | resina | as 9 engrenagens de uma vez, 3 de cada versão (cabem em ~75 × 75 mm), e os 3 pinhões na mesma mesa. Pode rodar em paralelo com a 2 | antes: só com pinhão de latão, conferir o pinhão (abaixo). Depois: engrenagem entrando nos pinos do aro e apoiando na aba; pinhão furado e entrando no eixo do motor |
+| R. Engrenagens | resina | as 9 de uma vez: 3 de cada versão (cabem em ~75 × 75 mm). Pode rodar em paralelo com a 2 | antes: conferir o pinhão (abaixo). Depois: engrenagem entrando nos pinos do aro e apoiando na aba |
 
 **Arquivos prontos, um por impressão**, em [`mesas/`](mesas/), com as peças já posicionadas e na posição de impressão:
 
@@ -106,20 +101,19 @@ Vale começar por elas. São as peças com os encaixes mais críticos (motor Ø1
 | `mesas/mesa_2_resto_PETG.3mf` | impressão 2 (o resto) | 143 × 144 mm |
 | `mesas/mesa_unica_PETG.3mf` | a 1 e a 2 juntas, para impressora bem calibrada | 152 × 152 mm |
 | `mesas/resina_9_engrenagens.stl` | as 9 engrenagens: fileira de cima é a versão 1, a do meio a 2 e a de baixo a 3 | 68 × 68 mm |
-| `mesas/resina_3_pinhoes.stl` | os 3 pinhões (2 + 1 de reserva), numa fileira 9 mm abaixo das engrenagens | 24 × 4 mm |
 
 ![Mesas](conferencia/mesas.png)
 
 - Abra o arquivo no fatiador e imprima: não é preciso girar nem arranjar nada.
   - Os 3MF abrem no PrusaSlicer, OrcaSlicer, Bambu Studio e Cura, com cada peça como objeto separado e nomeado. Se o fatiador avisar que o 3MF veio de outro programa, é normal: só a geometria importa.
   - As posições são para uma mesa de 180 × 180 mm, com o grupo no centro, e sobram 14 mm de margem ou mais. Numa mesa maior, se o grupo cair fora do centro, selecione tudo e centralize, sem rearranjar.
-- No fatiador da resina, abra os dois STL de resina na mesma mesa: eles já vêm em posições que não se sobrepõem (se o fatiador centralizar cada arquivo, arraste a fileira de pinhões para baixo das engrenagens). As engrenagens abrem como 9 peças e os pinhões como 3: levante ~3 mm e ponha os suportes como em "Configuração de impressão". Se as engrenagens já foram impressas, imprima só os pinhões.
+- No fatiador da resina, o STL abre como 9 peças: levante ~3 mm e ponha os suportes como em "Configuração de impressão".
 - A mesa única serve se a impressora estiver bem calibrada, com furos saindo na medida em peças anteriores. O risco: se um furo sair fora, reimprimir as caixas, a carcaça e o aro.
 - Se alguma peça mudar, o `gerar_pecas.py` refaz os arquivos de `mesas/`.
 - A hélice já vai na mesa 2: a solução do cubo (pinhão no eixo, ver abaixo) não muda o STL.
 - Com muitas peças de PETG na mesa, ajuste bem a retração e ligue "evitar cruzar perímetros" (*avoid crossing perimeters*): fio solto na hélice desbalanceia.
 
-**Com pinhão de latão comprado, conferir o pinhão antes da resina** (a engrenagem só serve para pinhão de 11 dentes, módulo 0,3). Com o pinhão de resina, pule esta parte.
+**Antes da resina, conferir o pinhão** (a engrenagem só serve para pinhão de 11 dentes, módulo 0,3):
 - Conte os dentes: têm de ser **11**.
 - Meça com o paquímetro de uma ponta de dente ao lado oposto. Com 11 dentes, o lado oposto é um vão, e a leitura sai ~2% menor que o diâmetro:
   - ~3,8 mm: pinhão sem deslocamento de perfil;
@@ -132,8 +126,8 @@ Vale começar por elas. São as peças com os encaixes mais críticos (motor Ø1
 
 | Dia | Imprimir | Fazer |
 |---|---|---|
-| 1 | impressão 1 (teste) e, com as medidas conferidas, já começar a 2 | **pedir as varetas** (ver "Ferragens"); checar componentes da BOM e o CH340G; medir o eixo do motor (diâmetro e quanto sai da caixa) ou, com pinhão de latão, conferir o pinhão |
-| 2 | engrenagens e pinhões (resina), enquanto a 2 termina | furar e colar os pinhões nos motores das rodas (ver "Pinhão de resina"); montar uma roda completa; teste de bancada da barra V1 (`firmware/teste_barra/`) para decidir o mapa do mux |
+| 1 | impressão 1 (teste) e, com as medidas conferidas, já começar a 2 | **pedir as varetas** (ver "Ferragens"); checar componentes da BOM e o CH340G; conferir o pinhão |
+| 2 | engrenagens (resina), enquanto a 2 termina | prensar os pinhões nos 3 motores; montar uma roda completa; teste de bancada da barra V1 (`firmware/teste_barra/`) para decidir o mapa do mux |
 | 3 | — | ventoinha no gabarito: teste e vídeo da sucção. Caixas e rodas no gabarito, escolhendo a versão da engrenagem: vídeo das rodas. Compilar o firmware e ajustar o `MAPA_MUX` |
 | 4 | — | com as varetas: mecânica completa no gabarito. Gravar o firmware no Nano doador e testar o console pela serial |
 | 5 | — | tirar o ATmega do Nano; separar os componentes por etapa de solda; cabo misto da barra; fios dos motores |
@@ -148,7 +142,6 @@ Vale começar por elas. São as peças com os encaixes mais críticos (motor Ø1
 - O furo do cubo tem Ø3,4 e atravessa o cubo todo (4 mm), mas o eixo do 1020 tem 1,2 mm. O EVA-RT não documenta o que vai no meio.
 - Pela medida, o mais provável é um **pinhão 11T M0,3 prensado no eixo da ventoinha** (furo de 1,15 mm, como nos motores das rodas). O pinhão é então cravado no cubo, com os dentes (Ø3,9) mordendo o plástico, mais uma gota de cola.
 - Confira se sobrou um pinhão para o terceiro motor.
-- O pinhão de resina não serve aqui: os dentes dele lascam antes de morder o PETG. Sem pinhão de latão, o cubo fica em aberto.
 - Não use a hélice solta no eixo, nem com cola só no eixo de 1,2 mm.
 
 **Teste da ventoinha:**
@@ -174,19 +167,7 @@ Vale começar por elas. São as peças com os encaixes mais críticos (motor Ø1
   
   Elas apertam só o anel interno, que fica parado com o eixo. Sem elas, a cabeça do parafuso e a caixa raspariam na blindagem do rolamento, que gira com o aro.
 - O parafuso atravessa a roda, a bucha de dentro e a caixa (furo de Ø2,0), e leva a porca do lado de dentro da caixa. Se sobrar ponta depois da porca, cortar.
-- Pinhão de latão: prensar no eixo do motor (na morsa, sem martelo) de modo que cubra a faixa de **0,75 a 2,75 mm a partir da face da caixa**. É onde fica a engrenagem. Pinhão de resina: ver abaixo.
-
-**Pinhão de resina** (`pinhao_11T_m0.3.stl`, no lugar do pinhão de latão nos motores das rodas):
-- É o pinhão que a caixa espera (11 dentes, módulo 0,3, deslocamento de perfil +0,33), com o dente 0,10 mm mais fino, porque a resina engorda o pinhão também. O pé do dente é arredondado (perfil gerado por cremalheira), porque é ali que o dente quebra.
-- Tem 3,25 mm de comprimento para 2,0 mm de engrenagem, então a posição no eixo não precisa ser exata.
-- **Antes de furar, medir o eixo do motor** com o paquímetro. O 1,2 mm deste guia não foi medido. O furo-guia de Ø0,9 serve para eixo de 1,0, 1,2 ou 1,5 mm; só a broca muda.
-- Furar com a broca do diâmetro do eixo (as de placa de circuito, de 1,0 ou 1,2 mm, servem), girada com os dedos ou num mandril manual, sem furadeira. O furo-guia centra a broca. Atravesse o pinhão todo. Ele tem de entrar no eixo deslizando, sem jogo que se veja.
-- Posição: a face de dentro do pinhão fica **rente à face da caixa** (a face com o furo de Ø5). Pode ficar até 0,5 mm para dentro do furo ou para fora: os 3,25 mm continuam cobrindo a engrenagem (de 0,75 a 2,75 mm da face) e ficam a 0,5 mm ou mais do pneu.
-  - O eixo precisa sair ~2 mm ou mais da face da caixa para segurar o pinhão. Se sair menos, empurre o pinhão até 0,5 mm para dentro do furo.
-  - O pinhão não pode encostar no motor. A frente do motor fica no fundo do furo de Ø5, 1,5 mm para dentro da face.
-- Colar com cianoacrilato **em gel** (ou epóxi): pouco, no trecho do eixo onde o pinhão vai ficar; depois, deslizar o pinhão até a posição. Deixe secar com o eixo para cima. O cianoacrilato líquido escorre pelo eixo até o mancal e trava o motor.
-- Medida de conferência (opcional): com o paquímetro sobre as pontas dos dentes, o pinhão tem ~3,91 mm (com 11 dentes, ponta de um lado e vão do outro). Cada 0,02 mm a mais é ~0,01 mm de engorde da resina por face. Acima de ~3,97 mm (0,03 por face), a impressora está engordando demais, e talvez nenhuma versão da engrenagem gire solta se a caixa sair curta. Nesse caso, baixe a exposição e imprima de novo.
-- Resistência: o pinhão é a peça mais carregada da redução. Numa conta grosseira, o pé do dente de resina chega a ~15–35 MPa na partida e na frenagem com a roda no limite de aderência, e a resina comum rompe a ~40–50 MPa. A conta não é exata porque o motor não tem datasheet. Para testes e primeiros treinos, serve. Se quebrar dente, a troca é o pinhão de latão 11T M0,3 com furo do diâmetro do eixo. Resina tipo ABS ou *tough* aguenta melhor o tranco.
+- Pinhão: prensar no eixo do motor (na morsa, sem martelo) de modo que cubra a faixa de **0,75 a 2,75 mm a partir da face da caixa**. É onde fica a engrenagem.
 
 **Teste das caixas e escolha da engrenagem:**
 - Monte a caixa no gabarito, com o motor, o pinhão e a roda completa, **com a engrenagem ainda sem cola**.
@@ -198,7 +179,7 @@ Vale começar por elas. São as peças com os encaixes mais críticos (motor Ø1
 
 Por que três versões:
 - A distância entre o eixo do motor e o da roda na `gearbox.stl` é de 11,35 mm, e a nominal para 64 + 11 dentes é 11,25. Os 11,35 mm são exatamente a distância de engrenamento sem folga de um pinhão com deslocamento de perfil +0,33 (11,346): é o pinhão mais provável do EVA-RT. Mas não dá para saber de antemão:
-  - qual é o seu pinhão (o de latão: medir, ver acima; o de resina engorda junto com a engrenagem);
+  - qual é o seu pinhão (medir, ver acima);
   - quanto a caixa de PETG encolhe (ela pode sair uns 0,05–0,1 mm mais curta);
   - quanto a sua impressora de resina engorda o dente.
 - As versões tiram progressivamente mais da espessura do dente e aprofundam o fundo dele. A 2 e a 3 também encurtam a ponta.
@@ -211,16 +192,6 @@ Conferência 2D (`conferencia/engrenamento.png`): menor distância entre os dent
 | 2 média (2 furos) | 0,082 / 0,044 | 0,048 / 0,006 | 1,19 / 1,37 |
 | 3 folgada (3 furos) | 0,101 / 0,064 | 0,067 / 0,031 | 1,11 / 1,29 |
 
-Com o pinhão de resina, as duas peças engordam juntas (d = engorde da resina por face):
-
-| Versão (marca) | Sem engorde: caixa / caixa 0,1 mm mais curta | d = 0,02: caixa / −0,1 | d = 0,03: caixa / −0,1 | Razão de contato |
-|---|---|---|---|---|
-| 1 justa (1 furo) | 0,077 / 0,018 | 0,037 / **−0,004 (trava)** | 0,017 / **−0,021 (trava)** | 1,35 |
-| 2 média (2 furos) | 0,095 / 0,048 | 0,055 / 0,008 | 0,035 / −0,001 (encosta) | 1,26 |
-| 3 folgada (3 furos) | 0,114 / 0,077 | 0,074 / 0,037 | 0,054 / 0,017 | 1,18 |
-
-- Em todos esses casos, alguma versão gira solta. Se a impressora acertar a medida, fica a versão 1.
-- Com 0,04 por face e a caixa 0,1 mm mais curta, nenhuma gira solta (ver a medida de conferência em "Pinhão de resina").
 - Com uma razão de contato abaixo de ~1,2, os dentes trocam de contato com mais tranco. Por isso a escolha é a mais justa que gira solta, e não a mais folgada.
 - Se até a 3 travar, a causa é a impressão: dente engordado ou resina que ficou no vão. Escove os vãos com álcool isopropílico e confira de novo.
 
@@ -361,8 +332,7 @@ A saída completa (todas as folgas e alturas) está em `conferencia/relatorio.tx
 - Porca da presilha, com uma face virada para a vareta: 0,2 mm do ressalto (como no original) e 1,2 mm da vareta.
 - Cabeças de parafuso × componentes de baixo: o mais perto é o R25, a 0,13 mm da cabeça da presilha da frente direita.
 - Engrenagens de resina sobre o `wheel_rim.stl`, em 3D: as três versões apoiam na aba sem interferência, e os pinos (2,0 mm) ficam rentes à face.
-- Engrenagens × pinhão 11T: tabelas em "Teste das caixas", com a distância lida da `gearbox.stl` e com ela 0,05 e 0,10 mm mais curta ou 0,10 mm mais longa. Na distância da caixa, nenhuma versão trava com nenhum dos dois pinhões de latão.
-- Pinhão de resina: as mesmas contas, com as duas peças engordadas de 0, 0,02 e 0,03 mm por face. Na distância da caixa, nenhuma versão trava.
+- Engrenagens × pinhão 11T: tabela em "Teste das caixas", com a distância lida da `gearbox.stl` e com ela 0,05 e 0,10 mm mais curta ou 0,10 mm mais longa. Na distância da caixa, nenhuma versão trava com nenhum dos dois pinhões.
 - Vias sob as peças (todas tented, pedido da JLC):
   - as cabeças dos pés de trás da carcaça ficam sobre vias de PWMA_D5, PWMB_D6 e GND, e o fundo do rebaixo da placa de sucção as isola;
   - a presilha da frente apoia sobre vias de +5V e GND, mas é de plástico;
@@ -408,7 +378,6 @@ Se mudar a distância entre furos ou a espessura da barra, rodar de novo o `conf
 ## Não conferido
 - Cubo da hélice: furo de Ø3,4 para eixo de 1,2 mm (ver "Primeira impressão").
 - Pinhão 11T comprado: o deslocamento de perfil não é conhecido (medir antes da resina). O engrenamento foi conferido em 2D para 0 e +0,33, não com a peça real.
-- Pinhão de resina: diâmetro e comprimento do eixo do motor (não medidos), resistência do dente (conta grosseira, sem datasheet do motor) e cola no eixo.
 - O quanto a resina engorda o dente e o quanto a caixa de PETG encolhe dependem das impressoras: é o que as três versões cobrem.
 - Buchas (`bead.stl`) e eixo M2 × 30: posição deduzida das medidas do aro e da foto do EVA-RT (porca do lado de dentro), não de documentação.
 - Encaixe dos motores 1020 nas caixas de redução e na carcaça.

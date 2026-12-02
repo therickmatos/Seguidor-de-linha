@@ -81,17 +81,6 @@ Engrenamento: distancia entre eixos na caixa 11.350 mm (nominal 64T + 11T: 11.25
     2 media     x=+0.33  +0.006  +0.031  +0.048  +0.086   1.37
     3 folgada   x=+0.00  +0.064  +0.083  +0.101  +0.139   1.11
     3 folgada   x=+0.33  +0.031  +0.049  +0.067  +0.105   1.29
-  pinhao de resina (pinhao_11T_m0.3.stl): x=+0.33, dente 0.10 mais fino, ponta -0.06, pe +0.05; d = engorde da resina por face, nas duas pecas
-    1 justa     d=0.00  +0.018  +0.058  +0.077  +0.114   1.35
-    2 media     d=0.00  +0.048  +0.078  +0.095  +0.133   1.26
-    3 folgada   d=0.00  +0.077  +0.096  +0.114  +0.152   1.18
-    1 justa     d=0.02  -0.004  +0.018  +0.037  +0.074   1.35
-    2 media     d=0.02  +0.008  +0.038  +0.055  +0.093   1.26
-    3 folgada   d=0.02  +0.037  +0.056  +0.074  +0.112   1.18
-    1 justa     d=0.03  -0.021  -0.000  +0.017  +0.054   1.35
-    2 media     d=0.03  -0.001  +0.018  +0.035  +0.073   1.26
-    3 folgada   d=0.03  +0.017  +0.036  +0.054  +0.092   1.18
-    com a versao que da mais folga, o pior caso e d=0.03, a-0.10: +0.017
   aro do EVA-RT: aba em z = 18.50, 6 pinos de O3.094 x 2.00 mm (a 0, 60, 120, 180, 240, 300 graus); engrenagem de 2.0 mm
   furo dos pinos O3.25 x pino O3.094: folga radial 0.078; furo central O6.6 x bucha O6,0: folga radial 0.30
   engrenagem x aro (3D): versao 1 0.000 mm3, versao 2 0.000 mm3, versao 3 0.000 mm3

@@ -15,7 +15,7 @@ Peças do EVA-RT (© EXOTIC TEAM MX, AGPL-3.0) adaptadas à placa encomendada, *
 A análise do suporte da barra está em [`SUPORTE_BARRA_V1.md`](SUPORTE_BARRA_V1.md). Os STL são gerados por `ferramentas/pecas_3d/gerar_pecas.py`. Os do EVA-RT são cópias de `referencias/eva-rt/3d_models/`; a carcaça e as caixas de redução só foram giradas para a posição de impressão.
 
 ## O que imprimir
-As pastas separam o material ideal de cada peça. As de `stl/PLA/` também saem em PETG, e assim tudo cabe em duas mesas de PETG e uma leva de resina (ver "Primeira impressão"). O motivo de cada filamento está em "Por que as peças mudaram".
+As pastas separam o material ideal de cada peça. As de `stl/PLA/` também saem em PETG, e assim tudo cabe em três mesas de PETG e uma leva de resina (ver "Primeira impressão"). O motivo de cada filamento está em "Por que as peças mudaram".
 
 **`stl/PETG/`** (peças sob aperto de parafuso ou perto de motor):
 
@@ -83,23 +83,35 @@ Origem: presilhas, patins, bloco, placa de sucção e engrenagem são adaptaçõ
 - O fundo do esqui desgasta na pista: imprimir um par de reserva.
 
 ## Primeira impressão: ventoinha e motores
-Vale começar por elas. São as peças com os encaixes mais críticos (motor Ø10,18, eixo Ø2,0, rolamento Ø6,19, cubo da hélice). Imprimindo antes, um problema de medida aparece cedo, e dá para filmar a ventoinha e as caixas funcionando sem a placa, montadas no `gabarito_base_teste.stl`.
+Vale começar por elas. São as peças com os encaixes mais críticos (motor Ø10,18, eixo Ø2,0, rolamento Ø6,19, cubo da hélice). Imprimindo antes, um problema de medida aparece cedo, e dá para filmar a ventoinha e as caixas funcionando, montadas na placa (ou no `gabarito_base_teste.stl`, se a placa não tiver chegado).
 
-**Impressões: duas mesas de PETG e uma leva de resina.** Dá para imprimir tudo antes de a placa chegar. A primeira mesa é curta e de teste: as peças dela também entram no robô, mas só siga depois de conferir as medidas.
+**Impressões: três mesas de PETG e uma leva de resina** (refeitas em 02/12/2026 para imprimir tudo num dia). Ficou de fora o `gabarito_base_teste.stl`: ele é só uma base de teste para antes de a placa chegar, e sozinho levaria quase 1 h. Se precisar dele, imprima à parte.
 
-| Impressão | Material | Peças | Conferir antes de seguir |
-|---|---|---|---|
-| 1. Teste de medidas (curta) | PETG | `gearbox.stl`, `impeller_base_2.stl`, 1 `wheel_rim.stl`, 2 `bead.stl`, 1 `presilha_vareta_tras_base1.6.stl`, 1 `presilha_vareta_frente_asa.stl`, 1 `patim_v1_direito_barra1.6.stl` | motor 1020 firme na caixa e na carcaça, sem trincar; M2 passando, inclusive no furo do eixo da caixa (Ø2,0); rolamentos 692ZZ firmes no aro e pneu montado; patim na ponta da barra V1; vareta (ou broca de 3 mm) passando nas presilhas. Se algum furo sair fora, ajustar a compensação de furos (*hole/XY compensation*) do fatiador antes da 2 |
-| 2. Todo o resto | PETG | `gabarito_base_teste.stl`, `impeller_base_1.stl`, `placa_succao_rebaixo.stl`, 2 `impeller_fan.stl` (1 de reserva), `gearbox_esquerdo_espelhado.stl`, 1 `wheel_rim.stl`, 2 `bead.stl`, `battery_holder.stl`, 1 `presilha_vareta_tras_base1.6.stl`, 1 `presilha_vareta_frente_asa.stl`, 1 `patim_v1_direito_barra1.6.stl` (reserva), 2 `patim_v1_esquerdo_barra1.6.stl` (1 de reserva), 2 `bloco_transversal_asa.stl` | — |
-| R. Engrenagens | resina | 4 de uma vez, de 2 versões conforme a medida do pinhão (sem medir, as versões 2 e 3). Pode rodar em paralelo com a 2 | antes: medir o pinhão (abaixo). Depois: engrenagem entrando nos pinos do aro e apoiando na aba |
+| Impressão | Material | Peças | Tempo (perfil moderado) | Conferir |
+|---|---|---|---|---|
+| 1. Caixas e peças pequenas (primeiro) | PETG | as 2 caixas de redução, `impeller_base_2.stl`, 2 presilhas de cada tipo, 4 patins (2 de cada lado, 1 de cada é reserva), 2 blocos da transversal, 4 buchas (`bead.stl`), 1 apoio da bateria | ~1 h 40 min, 8,4 g | motor 1020 firme na caixa e na `impeller_base_2`, sem trincar; M2 passando nos furos, inclusive no do eixo da caixa (Ø2,0) e nas buchas; patim na ponta da barra V1; vareta (ou broca de 3 mm) passando nas presilhas e no bloco. Se algum furo sair fora, ajustar a compensação de furos (*hole/XY compensation*) do fatiador antes da 3 |
+| 2. Hélice (sozinha) | PETG | `impeller_fan.stl` | ~25 min, 2,7 g | hélice girando sem bater e sem fio solto. Se vibrar, imprima o mesmo arquivo de novo |
+| 3. Aros e carcaça | PETG | os 2 aros (`wheel_rim.stl`), `impeller_base_1.stl` e a placa de sucção | ~1 h 20 min, 7,9 g | rolamentos 692ZZ firmes no aro e pneu montado; carcaça assentando na placa de sucção |
+| R. Engrenagens | resina | 4 de uma vez, de 2 versões conforme a medida do pinhão (sem medir, as versões 2 e 3). Pode rodar em paralelo | — | antes: medir o pinhão (abaixo). Depois: engrenagem entrando nos pinos do aro e apoiando na aba |
+
+Total em PETG: ~3 h 25 min e ~19 g, fatiado no PrusaSlicer com bico de 0,4, camada de 0,16, 100% de preenchimento, perímetro externo a 25 mm/s e mínimo de 10 s por camada. Numa impressora rápida, sai em menos tempo.
+
+**Por que essas três mesas.** No PETG, cada camada precisa de ~10 s para esfriar antes da próxima. Fatiando peça por peça:
+- **Peças pequenas** (presilhas, patins, blocos, buchas, apoio da bateria): sozinhas, ficam com 1 a 7 s por camada, mesmo na velocidade mínima. Superaquecem, e o furo da vareta e os cantos deformam. Por isso vão juntas, e com as caixas, que dão tempo de camada a todas.
+- **Hélice:** sozinha, fica com ~14 s por camada, sem precisar desacelerar. Na mesa sozinha, o bico não viaja até outras peças, e fio solto é o que desbalanceia a hélice a ~50 mil rpm. É a única peça que ganha de verdade em ir sozinha. A reserva é o mesmo arquivo, impresso de novo se precisar.
+- **Aros:** são as peças mais altas (18,5 mm). No topo ficam a aba e os 6 pinos da engrenagem, e um aro sozinho lá em cima cai para ~8 s por camada. Os dois vão juntos, com a carcaça (14 mm), e assim nenhuma camada fica abaixo de 11 s.
+- **Caixas de redução:** sozinhas já ficam com 15–18 s por camada. Vão na mesa 1 porque têm a mesma altura das peças pequenas (9,5 mm) e porque o furo do motor é o primeiro encaixe a conferir.
+- **Placa de sucção:** tem 4 camadas, e o que importa é a primeira (o fundo de 0,2 mm do rebaixo), que depende do nivelamento da mesa, não da companhia.
+
+Em todas as mesas, nenhuma camada fica abaixo de 11 s. A ordem 1 → 3 faz o encaixe do motor e os furos de M2 aparecerem antes de imprimir os aros: se os furos saírem apertados, a mesma correção vale para o alojamento do rolamento. A 2 roda a qualquer hora, por exemplo enquanto você confere a 1.
 
 **Arquivos prontos, um por impressão**, em [`mesas/`](mesas/), com as peças já posicionadas e na posição de impressão:
 
 | Arquivo | O que é | Ocupa |
 |---|---|---|
-| `mesas/mesa_1_teste_PETG.3mf` | impressão 1 (teste) | 52 × 51 mm |
-| `mesas/mesa_2_resto_PETG.3mf` | impressão 2 (o resto) | 143 × 144 mm |
-| `mesas/mesa_unica_PETG.3mf` | a 1 e a 2 juntas, para impressora bem calibrada | 152 × 152 mm |
+| `mesas/mesa_1_caixas_e_pecas_pequenas_PETG.3mf` | impressão 1 (18 peças) | 68 × 70 mm |
+| `mesas/mesa_2_helice_PETG.3mf` | impressão 2 (a hélice) | 34 × 34 mm |
+| `mesas/mesa_3_aros_e_carcaca_PETG.3mf` | impressão 3 (4 peças) | 103 × 71 mm |
 | `mesas/resina_4_engrenagens_versoes_1_e_2.stl` | pinhão de ~3,8 mm: 2 da versão 1 (fileira de cima) e 2 da versão 2 | 44 × 44 mm |
 | `mesas/resina_4_engrenagens_versoes_2_e_3.stl` | pinhão de ~3,9 a 4,0 mm: 2 da versão 2 (fileira de cima) e 2 da versão 3 | 44 × 44 mm |
 | `mesas/resina_9_engrenagens.stl` | as 9 engrenagens (não é preciso: sem medir, o par 2 e 3 serve), com a versão 1 na fileira de cima, a 2 na do meio e a 3 na de baixo | 68 × 68 mm |
@@ -108,12 +120,12 @@ Vale começar por elas. São as peças com os encaixes mais críticos (motor Ø1
 
 - Abra o arquivo no fatiador e imprima: não é preciso girar nem arranjar nada.
   - Os 3MF abrem no PrusaSlicer, OrcaSlicer, Bambu Studio e Cura, com cada peça como objeto separado e nomeado. Se o fatiador avisar que o 3MF veio de outro programa, é normal: só a geometria importa.
-  - As posições são para uma mesa de 180 × 180 mm, com o grupo no centro, e sobram 14 mm de margem ou mais. Numa mesa maior, se o grupo cair fora do centro, selecione tudo e centralize, sem rearranjar.
+  - As posições são para uma mesa de 180 × 180 mm, com o grupo no centro. Numa mesa maior, se o grupo cair fora do centro, selecione tudo e centralize, sem rearranjar.
+  - Confira no fatiador o tempo mínimo de camada (*minimum layer time* / *slow down if layer print time is below*) em ~10 s.
 - No fatiador da resina, o STL abre como 4 (ou 9) peças: levante ~3 mm e ponha os suportes como em "Configuração de impressão".
-- A mesa única serve se a impressora estiver bem calibrada, com furos saindo na medida em peças anteriores. O risco: se um furo sair fora, reimprimir as caixas, a carcaça e o aro.
 - Se alguma peça mudar, o `gerar_pecas.py` refaz os arquivos de `mesas/`.
-- A hélice já vai na mesa 2: a solução do cubo (pinhão no eixo, ver abaixo) não muda o STL.
-- Com muitas peças de PETG na mesa, ajuste bem a retração e ligue "evitar cruzar perímetros" (*avoid crossing perimeters*): fio solto na hélice desbalanceia.
+- A hélice não depende da solução do cubo (ver abaixo): ela muda a montagem, não o STL.
+- Na mesa 1, com muitas peças de PETG, ajuste bem a retração e ligue "evitar cruzar perímetros" (*avoid crossing perimeters*).
 
 **Antes da resina, medir o pinhão** (a engrenagem só serve para pinhão de 11 dentes, módulo 0,3). A medida diz quais 2 versões imprimir:
 - Conte os dentes: têm de ser **11**.
@@ -133,8 +145,8 @@ Vale começar por elas. São as peças com os encaixes mais críticos (motor Ø1
 
 | Dia | Imprimir | Fazer |
 |---|---|---|
-| 1 | impressão 1 (teste) e, com as medidas conferidas, já começar a 2 | **pedir as varetas** (ver "Ferragens"); checar componentes da BOM e o CH340G; conferir o pinhão |
-| 2 | engrenagens (resina), enquanto a 2 termina | prensar os pinhões nos 3 motores; montar uma roda completa; teste de bancada da barra V1 (`firmware/teste_barra/`) para decidir o mapa do mux |
+| 1 | impressões 1, 2 e 3 (PETG), nessa ordem, conferindo a 1 antes da 3; engrenagens (resina) | **pedir as varetas** (ver "Ferragens"); checar componentes da BOM e o CH340G; conferir o pinhão |
+| 2 | — | prensar os pinhões nos 3 motores; montar uma roda completa; teste de bancada da barra V1 (`firmware/teste_barra/`) para decidir o mapa do mux |
 | 3 | — | ventoinha no gabarito: teste e vídeo da sucção. Caixas e rodas no gabarito, escolhendo a versão da engrenagem: vídeo das rodas. Compilar o firmware e ajustar o `MAPA_MUX` |
 | 4 | — | com as varetas: mecânica completa no gabarito. Gravar o firmware no Nano doador e testar o console pela serial |
 | 5 | — | tirar o ATmega do Nano; separar os componentes por etapa de solda; cabo misto da barra; fios dos motores |

@@ -62,7 +62,11 @@ Seguidor de linha **RUSH - SATURN** para uma competição baseada no regulamento
   - eixo fixo = parafuso M2 × 30, com 2 buchas (`bead.stl`) por roda apertando o anel interno dos rolamentos;
   - distância entre o motor e o eixo na caixa: 11,35 mm (nominal 11,25).
 - Varetas: o Erick não tem as de carbono. **Não imprimir:** o esqui é o apoio da frente do robô (~0,5 N por vareta, em balanço de 54–63 mm), e a base fica a 0,6–0,8 mm da pista. Impressa em PETG, a vareta fletiria 3,5–5,5 mm e a base arrastaria; filamento com fibra de carbono não resolve (1,3–2,1 mm). Servem carbono (1 m basta), fibra de vidro maciça (0,17–0,26 mm) ou alumínio (agulha de tricô de alumínio de 3,0 mm, achada em armarinho, para não depender de encomenda); inox e barra roscada M3 servem, mas pesam 14–20 g. Tabela em `mecânica/README.md` ("Ferragens").
-- Impressão: duas mesas de PETG (uma de teste curta e o resto; as peças de `stl/PLA/` também saem em PETG) e uma leva de resina com 4 engrenagens (ou as 9). Os arquivos prontos ficam em `mecânica/mesas/`: 3MF com um objeto por peça, posicionados para uma mesa de 180 × 180 mm, e STL de resina com 4 engrenagens (versões 1 e 2 ou 2 e 3) ou com as 9. O `gerar_pecas.py` refaz esses arquivos (`MESA_TESTE`, `MESA_RESTO`).
+- Impressão (02/12/2026, tudo num dia; as peças de `stl/PLA/` também saem em PETG): três mesas de PETG agrupadas pela altura e pelo tempo de camada (~10 s mínimos), e uma leva de resina com 4 engrenagens (ou as 9).
+  - mesa 1: as 2 caixas, `impeller_base_2` e as peças pequenas, que sozinhas superaquecem (1–7 s por camada); ~1 h 40 min;
+  - mesa 2: a hélice sozinha, sem viagens para outras peças (fio solto desbalanceia); ~25 min;
+  - mesa 3: os 2 aros (o topo, com os pinos, cai a ~8 s sozinho), a carcaça e a placa de sucção; ~1 h 20 min. Tempos no PrusaSlicer, perfil moderado.
+  - O gabarito ficou fora das mesas. Os arquivos ficam em `mecânica/mesas/`: 3MF com um objeto por peça, posicionados para uma mesa de 180 × 180 mm, e STL de resina com 4 engrenagens (versões 1 e 2 ou 2 e 3) ou com as 9. O `gerar_pecas.py` refaz esses arquivos (`MESA_1`, `MESA_2`, `MESA_3`).
 - Nada foi impresso nem testado fisicamente.
 
 ## Próximos passos

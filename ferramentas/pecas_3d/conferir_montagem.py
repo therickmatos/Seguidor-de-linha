@@ -752,13 +752,13 @@ def fig_mesas(arq):
     import trimesh
     fig, axs = plt.subplots(1, 4, figsize=(19, 5.6))
     paineis = [(n, gp.arranjar(p)) for n, p in gp.MESAS_FDM.items()]
-    r = trimesh.load(gp.MESAS / "resina_9_engrenagens.stl")
-    paineis.append(("resina_9_engrenagens", [("engrenagem", np.asarray(r.vertices), np.asarray(r.faces))]))
+    r = trimesh.load(gp.MESAS / "resina_4_engrenagens_versoes_2_e_3.stl")
+    paineis.append(("resina_4_engrenagens_versoes_2_e_3", [("engrenagem", np.asarray(r.vertices), np.asarray(r.faces))]))
     for ax, (nome, itens) in zip(axs, paineis):
         ax.add_patch(matplotlib.patches.Rectangle((0, 0), 180, 180, fc="#f4f4f4", ec="#999", lw=1))
         for peca, v, f in itens:
             m = Manifold(Mesh(vert_properties=np.asarray(v, np.float32), tri_verts=np.asarray(f, np.uint32)))
-            base = re.sub(r"_\d+$", "", peca)
+            base = peca if peca in ROTULO_MESA else re.sub(r"_\d+$", "", peca)
             c = "#c9a227" if nome.startswith("resina") else CORES["patim"]
             for pol in m.project().to_polygons():
                 pol = np.asarray(pol)
@@ -772,10 +772,10 @@ def fig_mesas(arq):
         ax.set_xticks(range(0, 181, 30))
         ax.set_yticks(range(0, 181, 30))
         ax.tick_params(labelsize=7)
-        n = len(itens) if not nome.startswith("resina") else 9
-        ax.set_title(f"{nome}\n{n} peças, mesa de 180 × 180 mm", fontsize=10)
+        n = len(itens) if not nome.startswith("resina") else 4
+        ax.set_title(f"{nome}\n{n} peça{'s' if n > 1 else ''}, mesa de 180 × 180 mm", fontsize=10)
     fig.text(0.5, 0.01, "PT/PF = presilha de trás/da frente, pD/pE = patim direito/esquerdo, bl = bloco da transversal, "
-             "B = bucha (bead), bat = apoio da bateria. Resina: fileira de cima versão 1, do meio 2, de baixo 3.",
+             "B = bucha (bead), bat = apoio da bateria. Resina: fileira de cima versão 2, de baixo versão 3.",
              ha="center", fontsize=9)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     fig.savefig(arq, dpi=100)

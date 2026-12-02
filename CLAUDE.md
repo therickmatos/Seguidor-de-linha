@@ -62,12 +62,13 @@ Seguidor de linha **RUSH - SATURN** para uma competição baseada no regulamento
   - eixo fixo = parafuso M2 × 30, com 2 buchas (`bead.stl`) por roda apertando o anel interno dos rolamentos;
   - distância entre o motor e o eixo na caixa: 11,35 mm (nominal 11,25).
 - Varetas: o Erick não tem as de carbono. **Não imprimir:** o esqui é o apoio da frente do robô (~0,5 N por vareta, em balanço de 54–63 mm), e a base fica a 0,6–0,8 mm da pista. Impressa em PETG, a vareta fletiria 3,5–5,5 mm e a base arrastaria; filamento com fibra de carbono não resolve (1,3–2,1 mm). Servem carbono (1 m basta), fibra de vidro maciça (0,17–0,26 mm) ou alumínio (agulha de tricô de alumínio de 3,0 mm, achada em armarinho, para não depender de encomenda); inox e barra roscada M3 servem, mas pesam 14–20 g. Tabela em `mecânica/README.md` ("Ferragens").
-- Impressão (02/12/2026, tudo num dia no maker): **tudo em PLA**, escolha do Erick (o PETG segue como ideal nas peças de `stl/PETG/`; o guia diz o que observar: calor perto dos motores, encaixe do motor sem forçar, aperto dos parafusos). Três mesas agrupadas pela altura e pelo tempo de camada (~8 s mínimos no PLA), e uma leva de resina com 4 engrenagens (ou as 9).
+- **Em impressão (02/12/2026): as três mesas em PETG** (os arquivos se chamam `_PLA`, mas o material é do fatiador). A resina (engrenagens 2 e 3, e se der as 4 buchas) fica para 03/12.
+- Plano de impressão (02/12/2026, tudo num dia no maker): inicialmente tudo em PLA, escolha do Erick (o PETG segue como ideal nas peças de `stl/PETG/`; o guia diz o que observar: calor perto dos motores, encaixe do motor sem forçar, aperto dos parafusos). Três mesas agrupadas pela altura e pelo tempo de camada (~8 s mínimos no PLA), e uma leva de resina com 4 engrenagens (ou as 9).
   - mesa 1: as peças pequenas (sozinhas, 1–7 s por camada; juntas, uma dá tempo à outra) e a `impeller_base_2`, que cobre o topo dos patins e tem o furo do motor das caixas (teste de encaixe); ~50 min em PLA. Numa mesa só delas, porque peças pequenas são as que mais falham, e a falha não leva as caixas e os aros. Brim só nos blocos e patins. A bucha tem parede de 0,5 mm: melhor na resina, com as de PETG de reserva;
   - mesa 2: a hélice sozinha, sem viagens para outras peças (fio solto desbalanceia); ~25 min;
   - mesa 3: as peças grandes e críticas: 2 caixas, 2 aros (o topo, com os pinos, cai a ~8 s sozinho), carcaça e placa de sucção; ~2 h 5 min. Tempos no PrusaSlicer, perfil moderado de PLA (total ~3 h 20 min, ~19 g).
   - O gabarito ficou fora das mesas. Os arquivos ficam em `mecânica/mesas/`: 3MF com um objeto por peça, posicionados para uma mesa de 180 × 180 mm, e STL de resina com 4 engrenagens (versões 1 e 2 ou 2 e 3) ou com as 9. O `gerar_pecas.py` refaz esses arquivos (`MESA_1`, `MESA_2`, `MESA_3`).
-- Nada foi impresso nem testado fisicamente.
+- Nada foi testado fisicamente ainda (mesas de PETG em impressão em 02/12/2026).
 
 ## Próximos passos
 - Montagem (peças chegando entre ~10 e 25/11/2026). O furo do XT30 tem 2,54 mm e serve para pino de até ~2,3 mm.

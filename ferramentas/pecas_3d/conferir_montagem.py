@@ -604,10 +604,10 @@ def menor_folga(g0, p0, a, z_eng, z_pin=11, n_fase=40, n_phi=8):
     return max(piores)
 
 
-def razao_contato(a, z1, x1, z2, m, alfa, corte_ponta2=0.0):
+def razao_contato(a, z1, x1, z2, m, alfa, corte_ponta2=0.0, corte_ponta1=0.0):
     al = np.radians(alfa)
     rb1, rb2 = m * z1 / 2 * np.cos(al), m * z2 / 2 * np.cos(al)
-    ra1, ra2 = m * z1 / 2 + m * (1 + x1), m * z2 / 2 + m - corte_ponta2
+    ra1, ra2 = m * z1 / 2 + m * (1 + x1) - corte_ponta1, m * z2 / 2 + m - corte_ponta2
     aw = np.arccos((rb1 + rb2) / a)
     return (np.sqrt(ra1 ** 2 - rb1 ** 2) + np.sqrt(ra2 ** 2 - rb2 ** 2) - a * np.sin(aw)) / (np.pi * m * np.cos(al))
 
@@ -639,9 +639,11 @@ def engrenagem_no_aro():
 
 def conferir_engrenamento(arq=None):
     """Engrenagem de 64 dentes (as 3 versoes de gp.VERSOES_ENGRENAGEM) x pinhao 11T m0,3.
-    Testa o pinhao sem deslocamento de perfil e com +0,33, na distancia entre eixos lida da
-    caixa e com ela 0,10/0,05 mm mais curta ou 0,10 mm mais longa (PETG encolhe; motor e
-    eixo podem assentar fora de centro). Confere tambem o encaixe no aro em 3D."""
+    Testa o pinhao comprado sem deslocamento de perfil e com +0,33, e o pinhao de resina
+    (gp.perfil_pinhao) com as duas pecas engordadas de 0, 0,02 e 0,03 mm por face, na
+    distancia entre eixos lida da caixa e com ela 0,10/0,05 mm mais curta ou 0,10 mm mais
+    longa (PETG encolhe; motor e eixo podem assentar fora de centro). Confere tambem o
+    encaixe no aro em 3D."""
     from shapely.geometry import Polygon
     e = gp.ENGRENAGEM
     a = distancia_eixos_caixa()
@@ -662,7 +664,26 @@ def conferir_engrenamento(arq=None):
             print(f"    {n} {v['nome']:8s}  x={x:+.2f}  " + "  ".join(f"{w:+.3f}" for w, _ in r)
                   + f"   {eps:.2f}" + ("   INTERFERE NA CAIXA" if r[2][0] < 0 else ""))
             if n == 2:
-                figs[x] = (r[2][1], r[2][0], g0, p0)
+                figs[f"comprado, deslocamento {x:+.2f}"] = (r[2][1], r[2][0], g0, p0)
+    pr = gp.PINHAO
+    p_res = Polygon(gp.perfil_pinhao()).buffer(0)
+    print(f"  pinhao de resina ({gp.NOME_PINHAO}): x={pr['x']:+.2f}, dente {pr['folga_dente']:.2f} mais fino, "
+          f"ponta -{pr['corte_ponta']:.2f}, pe +{pr['fundo_extra']:.2f}; d = engorde da resina por face, nas duas pecas")
+    melhor = {}
+    for d_res in (0.0, 0.02, 0.03):
+        p_d = p_res.buffer(d_res, join_style=1)
+        for n, v in gp.VERSOES_ENGRENAGEM.items():
+            g_d = Polygon(gp.perfil_versao(n)).buffer(0).buffer(d_res, join_style=1)
+            r = [menor_folga(g_d, p_d, a + d, e["z"]) for d in desvios]
+            for d, (w, _) in zip(desvios, r):
+                melhor[(d_res, d)] = max(melhor.get((d_res, d), -9), w)
+            eps = razao_contato(a, 11, pr["x"], e["z"], e["m"], e["alfa"], v["corte_ponta"], pr["corte_ponta"])
+            print(f"    {n} {v['nome']:8s}  d={d_res:.2f}  " + "  ".join(f"{w:+.3f}" for w, _ in r)
+                  + f"   {eps:.2f}" + ("   INTERFERE NA CAIXA" if r[2][0] < 0 else ""))
+            if n == 2 and d_res == 0.0:
+                figs["de resina (sem engorde)"] = (r[2][1], r[2][0], Polygon(gp.perfil_versao(n)).buffer(0), p_res)
+    pior = min(melhor, key=melhor.get)
+    print(f"    com a versao que da mais folga, o pior caso e d={pior[0]:.2f}, a{pior[1]:+.2f}: {melhor[pior]:+.3f}")
     z_aba, h_pino, d_pino, ang, res = engrenagem_no_aro()
     print(f"  aro do EVA-RT: aba em z = {z_aba:.2f}, 6 pinos de O{d_pino:.3f} x {h_pino:.2f} mm "
           f"(a {', '.join(f'{t:.0f}' for t in ang)} graus); engrenagem de {e['largura']:.1f} mm")
@@ -677,8 +698,8 @@ def conferir_engrenamento(arq=None):
         print(f"  ponta dos dentes a {(d_pneu / 2 - e['m'] * (e['z'] / 2 + 1)):.2f} mm da pista com {nome}")
     if arq:
         from shapely import affinity
-        fig, axs = plt.subplots(1, 2, figsize=(12, 5.4))
-        for ax, (x, (fase, f, g0, p0)) in zip(axs, figs.items()):
+        fig, axs = plt.subplots(1, len(figs), figsize=(6 * len(figs), 5.4))
+        for ax, (tit, (fase, f, g0, p0)) in zip(axs, figs.items()):
             p = affinity.translate(affinity.rotate(p0, fase, origin=(0, 0), use_radians=True), a, 0)
             for poly, c in ((g0, CORES["patim"]), (p, "#c9a227")):
                 xs, ys = poly.exterior.xy
@@ -687,7 +708,7 @@ def conferir_engrenamento(arq=None):
             ax.set_ylim(-3.2, 3.2)
             ax.set_aspect("equal")
             ax.grid(alpha=0.25)
-            ax.set_title(f"64T versão 2 (média) x pinhão 11T, deslocamento {x:+.2f}\n"
+            ax.set_title(f"64T versão 2 (média) x pinhão 11T {tit}\n"
                          f"entre eixos {a:.2f} mm, menor folga {f:.3f} mm".replace(".", ","), fontsize=10)
         fig.tight_layout()
         fig.savefig(arq, dpi=110)
@@ -752,8 +773,9 @@ def fig_mesas(arq):
     import trimesh
     fig, axs = plt.subplots(1, 4, figsize=(19, 5.6))
     paineis = [(n, gp.arranjar(p)) for n, p in gp.MESAS_FDM.items()]
-    r = trimesh.load(gp.MESAS / "resina_9_engrenagens.stl")
-    paineis.append(("resina_9_engrenagens", [("engrenagem", np.asarray(r.vertices), np.asarray(r.faces))]))
+    r = [trimesh.load(gp.MESAS / f"{arq_r}.stl") for arq_r in ("resina_9_engrenagens", f"resina_{gp.N_PINHOES}_pinhoes")]
+    paineis.append((f"resina_9_engrenagens + resina_{gp.N_PINHOES}_pinhoes",
+                    [(nome_r, np.asarray(t.vertices), np.asarray(t.faces)) for nome_r, t in zip(("engrenagem", "pinhao"), r)]))
     for ax, (nome, itens) in zip(axs, paineis):
         ax.add_patch(matplotlib.patches.Rectangle((0, 0), 180, 180, fc="#f4f4f4", ec="#999", lw=1))
         for peca, v, f in itens:
@@ -772,10 +794,11 @@ def fig_mesas(arq):
         ax.set_xticks(range(0, 181, 30))
         ax.set_yticks(range(0, 181, 30))
         ax.tick_params(labelsize=7)
-        n = len(itens) if not nome.startswith("resina") else 9
-        ax.set_title(f"{nome}\n{n} peças, mesa de 180 × 180 mm", fontsize=10)
+        n = f"{len(itens)} peças" if not nome.startswith("resina") else f"9 engrenagens + {gp.N_PINHOES} pinhões"
+        ax.set_title(f"{nome}\n{n}, mesa de 180 × 180 mm", fontsize=10)
     fig.text(0.5, 0.01, "PT/PF = presilha de trás/da frente, pD/pE = patim direito/esquerdo, bl = bloco da transversal, "
-             "B = bucha (bead), bat = apoio da bateria. Resina: fileira de cima versão 1, do meio 2, de baixo 3.",
+             "B = bucha (bead), bat = apoio da bateria. Resina: fileira de cima versão 1, do meio 2, de baixo 3; "
+             "embaixo, os pinhões (arquivo separado).",
              ha="center", fontsize=9)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     fig.savefig(arq, dpi=100)

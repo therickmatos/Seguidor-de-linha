@@ -13,7 +13,8 @@ Monta `mecânica/stl/` (subpastas `PETG/`, `PLA/` e `RESINA/`, conforme o materi
 - `gabarito_base_teste.stl`: base de teste em PLA, com o contorno e os furos lidos do `.epro`, para montar a ventoinha e as caixas antes de a placa chegar;
 - `engrenagem_64T_m0.3_{1_justa,2_media,3_folgada}.stl` (resina): engrenagem de dentes evolventes que encaixa nos 6 pinos do `wheel_rim.stl`, em 3 versões de folga (`VERSOES_ENGRENAGEM`).
   - O `conferir_montagem.py` confere em 3D o encaixe no aro.
-  - Confere também o engrenamento com o pinhão 11T (deslocamento 0 e +0,33) na distância entre eixos lida do `gearbox.stl`, e com ela até 0,10 mm mais curta ou mais longa.
+  - Confere também o engrenamento com o pinhão 11T de latão (deslocamento 0 e +0,33) e com o de resina, na distância entre eixos lida do `gearbox.stl`, e com ela até 0,10 mm mais curta ou mais longa.
+- `pinhao_11T_m0.3.stl` (resina): pinhão de 11 dentes (`PINHAO`), com o perfil gerado por uma cremalheira (flanco evolvente e pé arredondado). O `conferir_montagem.py` confere o engrenamento dele com as 3 versões da engrenagem, com as duas peças engordadas pela resina.
 
 A presilha sem braço de baixo e a conferência de parafusos e alturas vieram do repositório do perseguidor (`therickmatos/Perseguidor-de-linha`, `ferramentas/pecas_3d/`). Análise em `mecânica/SUPORTE_BARRA_V1.md`; guia de impressão e montagem em `mecânica/README.md`.
 

@@ -539,6 +539,13 @@ MESA_RESTO = {"PLA/gabarito_base_teste.stl": 1, "PETG/impeller_base_1.stl": 1, "
               "PLA/bead.stl": 2, "PLA/battery_holder.stl": 1, "PETG/presilha_vareta_tras_base1.6.stl": 1,
               "PETG/presilha_vareta_frente_asa.stl": 1, "PETG/patim_v1_direito_barra1.6.stl": 1,
               "PETG/patim_v1_esquerdo_barra1.6.stl": 2, "PETG/bloco_transversal_asa.stl": 2}
+# Engrenagens para o pinhao de latao ja medido (ver "Antes da resina" no guia): a versao
+# mais folgada do par gira solta em todos os casos da conferencia 2D (engorde da resina de
+# ate 0,03 mm por face, caixa ate 0,1 mm mais curta); a mais justa da o melhor engrenamento
+# se a impressora acertar a medida.
+#   pinhao sem deslocamento (~3,82 mm no paquimetro): versoes 1 e 2
+#   pinhao com deslocamento de ate +0,33 (~3,87 a 4,05 mm): versoes 2 e 3
+RESINA_COM_PINHAO_MEDIDO = [(1, 2), (2, 3)]
 MESAS_FDM = {
     "mesa_1_teste_PETG": MESA_TESTE,
     "mesa_2_resto_PETG": MESA_RESTO,
@@ -660,16 +667,25 @@ def montar_mesas():
         gravar_3mf(itens, MESAS / f"{nome}.3mf", nome)
         print(f"  {nome}.3mf  {len(itens):2d} pecas  ocupa {np.ptp(v[:, 0]):.0f} x {np.ptp(v[:, 1]):.0f} mm "
               f"(x {v[:, 0].min():.0f}-{v[:, 0].max():.0f}, y {v[:, 1].min():.0f}-{v[:, 1].max():.0f})")
-    # resina: 3 de cada versao, uma versao por fileira (1 em cima, 3 embaixo)
-    vs, fs, n0 = [], [], 0
-    for lin, n in enumerate(VERSOES_ENGRENAGEM):
-        v, f = peca_na_origem(f"RESINA/{nome_engrenagem(n)}")
-        for col in range(3):
-            vs.append(v + [CENTRO_MESA + (col - 1) * 24.0, CENTRO_MESA - (lin - 1) * 24.0, 0])
-            fs.append(f + n0)
-            n0 += len(v)
-    escrever_stl(np.vstack(vs), np.vstack(fs), MESAS / "resina_9_engrenagens.stl", "9 engrenagens 64T (3 versoes)")
-    print("  resina_9_engrenagens.stl  9 engrenagens: fileira de cima versao 1, do meio 2, de baixo 3")
+    # resina: uma versao por fileira (a de numero menor em cima). Todas as versoes, 3 de
+    # cada, para quando o pinhao nao foi medido; com o pinhao medido, 2 versoes, 2 de cada
+    # (RESINA_COM_PINHAO_MEDIDO)
+    for versoes, por_versao in [((1, 2, 3), 3)] + [(vv, 2) for vv in RESINA_COM_PINHAO_MEDIDO]:
+        vs, fs, n0 = [], [], 0
+        for lin, n in enumerate(versoes):
+            v, f = peca_na_origem(f"RESINA/{nome_engrenagem(n)}")
+            for col in range(por_versao):
+                vs.append(v + [CENTRO_MESA + (col - (por_versao - 1) / 2) * 24.0,
+                               CENTRO_MESA - (lin - (len(versoes) - 1) / 2) * 24.0, 0])
+                fs.append(f + n0)
+                n0 += len(v)
+        qtde = len(versoes) * por_versao
+        nome = (f"resina_{qtde}_engrenagens" if len(versoes) == 3 else
+                f"resina_{qtde}_engrenagens_versoes_{'_e_'.join(map(str, versoes))}")
+        escrever_stl(np.vstack(vs), np.vstack(fs), MESAS / f"{nome}.stl",
+                     "9 engrenagens 64T (3 versoes)" if len(versoes) == 3 else
+                     f"{qtde} engrenagens 64T (versoes {' e '.join(map(str, versoes))})")
+        print(f"  {nome}.stl  {qtde} engrenagens: uma versao por fileira, a {versoes[0]} em cima")
 
 
 def main():

@@ -50,7 +50,7 @@ As pastas separam o material ideal de cada peça. As de `stl/PLA/` também saem 
 | `engrenagem_64T_m0.3_2_media.stl` | 3 | **versão 2 (média)**: 2 furos de marca |
 | `engrenagem_64T_m0.3_3_folgada.stl` | 3 | **versão 3 (folgada)**: 3 furos de marca |
 
-As três encaixam nos 6 pinos do aro e apoiam na aba dele. O EVA-RT usa uma engrenagem comprada; estas foram desenhadas para o aro dele. Elas mudam só na folga dos dentes. **Imprima as 9 juntas, numa leva só:** a resina cura a camada inteira de uma vez, então 9 peças levam o mesmo tempo que uma e gastam ~4 ml. No teste das caixas você fica com a versão mais justa que gira solta, e o resto vira reserva. Por que três: ver "Teste das caixas".
+As três encaixam nos 6 pinos do aro e apoiam na aba dele. O EVA-RT usa uma engrenagem comprada; estas foram desenhadas para o aro dele. Elas mudam só na folga dos dentes. **Com o pinhão medido, bastam 4, de 2 versões** (2 de cada), numa leva só. Qual par imprimir depende da medida do pinhão (ver "Antes da resina, medir o pinhão"). Sem a medida, imprima as 9 (3 de cada versão): a resina cura a camada inteira de uma vez, então 9 peças levam o mesmo tempo que uma e gastam ~4 ml. No teste das caixas você fica com a versão mais justa que gira solta, e o resto vira reserva. Por que três versões: ver "Teste das caixas".
 
 Origem: presilhas, patins, bloco, placa de sucção e engrenagem são adaptações; o resto é do EVA-RT como está. Do EVA-RT, não entram: `sensor_sledge.stl` (barra VISION), `barilla_clamp.stl` (rasgo de 1,0 mm), `suction_base.stl` e `barilla_connection.stl` (substituídas pelas adaptadas).
 
@@ -91,7 +91,7 @@ Vale começar por elas. São as peças com os encaixes mais críticos (motor Ø1
 |---|---|---|---|
 | 1. Teste de medidas (curta) | PETG | `gearbox.stl`, `impeller_base_2.stl`, 1 `wheel_rim.stl`, 2 `bead.stl`, 1 `presilha_vareta_tras_base1.6.stl`, 1 `presilha_vareta_frente_asa.stl`, 1 `patim_v1_direito_barra1.6.stl` | motor 1020 firme na caixa e na carcaça, sem trincar; M2 passando, inclusive no furo do eixo da caixa (Ø2,0); rolamentos 692ZZ firmes no aro e pneu montado; patim na ponta da barra V1; vareta (ou broca de 3 mm) passando nas presilhas. Se algum furo sair fora, ajustar a compensação de furos (*hole/XY compensation*) do fatiador antes da 2 |
 | 2. Todo o resto | PETG | `gabarito_base_teste.stl`, `impeller_base_1.stl`, `placa_succao_rebaixo.stl`, 2 `impeller_fan.stl` (1 de reserva), `gearbox_esquerdo_espelhado.stl`, 1 `wheel_rim.stl`, 2 `bead.stl`, `battery_holder.stl`, 1 `presilha_vareta_tras_base1.6.stl`, 1 `presilha_vareta_frente_asa.stl`, 1 `patim_v1_direito_barra1.6.stl` (reserva), 2 `patim_v1_esquerdo_barra1.6.stl` (1 de reserva), 2 `bloco_transversal_asa.stl` | — |
-| R. Engrenagens | resina | as 9 de uma vez: 3 de cada versão (cabem em ~75 × 75 mm). Pode rodar em paralelo com a 2 | antes: conferir o pinhão (abaixo). Depois: engrenagem entrando nos pinos do aro e apoiando na aba |
+| R. Engrenagens | resina | 4 de uma vez, de 2 versões conforme a medida do pinhão (ou as 9, se não der para medir). Pode rodar em paralelo com a 2 | antes: medir o pinhão (abaixo). Depois: engrenagem entrando nos pinos do aro e apoiando na aba |
 
 **Arquivos prontos, um por impressão**, em [`mesas/`](mesas/), com as peças já posicionadas e na posição de impressão:
 
@@ -100,27 +100,34 @@ Vale começar por elas. São as peças com os encaixes mais críticos (motor Ø1
 | `mesas/mesa_1_teste_PETG.3mf` | impressão 1 (teste) | 52 × 51 mm |
 | `mesas/mesa_2_resto_PETG.3mf` | impressão 2 (o resto) | 143 × 144 mm |
 | `mesas/mesa_unica_PETG.3mf` | a 1 e a 2 juntas, para impressora bem calibrada | 152 × 152 mm |
-| `mesas/resina_9_engrenagens.stl` | as 9 engrenagens: fileira de cima é a versão 1, a do meio a 2 e a de baixo a 3 | 68 × 68 mm |
+| `mesas/resina_4_engrenagens_versoes_1_e_2.stl` | pinhão de ~3,8 mm: 2 da versão 1 (fileira de cima) e 2 da versão 2 | 44 × 44 mm |
+| `mesas/resina_4_engrenagens_versoes_2_e_3.stl` | pinhão de ~3,9 a 4,0 mm: 2 da versão 2 (fileira de cima) e 2 da versão 3 | 44 × 44 mm |
+| `mesas/resina_9_engrenagens.stl` | sem medir o pinhão: as 9 engrenagens, com a versão 1 na fileira de cima, a 2 na do meio e a 3 na de baixo | 68 × 68 mm |
 
 ![Mesas](conferencia/mesas.png)
 
 - Abra o arquivo no fatiador e imprima: não é preciso girar nem arranjar nada.
   - Os 3MF abrem no PrusaSlicer, OrcaSlicer, Bambu Studio e Cura, com cada peça como objeto separado e nomeado. Se o fatiador avisar que o 3MF veio de outro programa, é normal: só a geometria importa.
   - As posições são para uma mesa de 180 × 180 mm, com o grupo no centro, e sobram 14 mm de margem ou mais. Numa mesa maior, se o grupo cair fora do centro, selecione tudo e centralize, sem rearranjar.
-- No fatiador da resina, o STL abre como 9 peças: levante ~3 mm e ponha os suportes como em "Configuração de impressão".
+- No fatiador da resina, o STL abre como 4 (ou 9) peças: levante ~3 mm e ponha os suportes como em "Configuração de impressão".
 - A mesa única serve se a impressora estiver bem calibrada, com furos saindo na medida em peças anteriores. O risco: se um furo sair fora, reimprimir as caixas, a carcaça e o aro.
 - Se alguma peça mudar, o `gerar_pecas.py` refaz os arquivos de `mesas/`.
 - A hélice já vai na mesa 2: a solução do cubo (pinhão no eixo, ver abaixo) não muda o STL.
 - Com muitas peças de PETG na mesa, ajuste bem a retração e ligue "evitar cruzar perímetros" (*avoid crossing perimeters*): fio solto na hélice desbalanceia.
 
-**Antes da resina, conferir o pinhão** (a engrenagem só serve para pinhão de 11 dentes, módulo 0,3):
+**Antes da resina, medir o pinhão** (a engrenagem só serve para pinhão de 11 dentes, módulo 0,3). A medida diz quais 2 versões imprimir:
 - Conte os dentes: têm de ser **11**.
-- Meça com o paquímetro de uma ponta de dente ao lado oposto. Com 11 dentes, o lado oposto é um vão, e a leitura sai ~2% menor que o diâmetro:
-  - ~3,8 mm: pinhão sem deslocamento de perfil;
-  - ~4,0 mm: deslocamento de +0,33.
-  
-  As duas medidas servem.
-- Se não forem 11 dentes, ou se a medida sair longe de 3,8–4,0 mm (5,1 mm, por exemplo, é módulo 0,4), **não imprima**: a engrenagem tem de ser refeita para esse pinhão.
+- Meça com o paquímetro de uma ponta de dente ao lado oposto. Com 11 dentes, o lado oposto é um vão, e a leitura sai ~2% menor que o diâmetro. Meça em 2 ou 3 posições, girando o pinhão.
+
+| Leitura | Pinhão | Imprimir |
+|---|---|---|
+| 3,78 a 3,86 mm (~3,82) | sem deslocamento de perfil | `mesas/resina_4_engrenagens_versoes_1_e_2.stl` |
+| 3,87 a 4,05 mm (~4,02 com +0,33) | com deslocamento de até ~+0,4 | `mesas/resina_4_engrenagens_versoes_2_e_3.stl` |
+| fora disso (5,1 mm, por exemplo, é módulo 0,4), ou se não forem 11 dentes | outro pinhão | **não imprima**: a engrenagem tem de ser refeita para esse pinhão |
+
+- Em cada par, a versão mais folgada gira solta em todos os casos da conferência 2D (resina engordando até 0,03 mm por face e caixa até 0,1 mm mais curta). A mais justa engrena melhor se a impressora acertar a medida.
+- Na divisa (3,86–3,87 mm), use o arquivo das versões 2 e 3.
+- Sem paquímetro, imprima as 9 (`mesas/resina_9_engrenagens.stl`).
 
 **Roteiro até a placa chegar (5 dias):**
 

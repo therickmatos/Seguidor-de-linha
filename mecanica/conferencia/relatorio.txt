@@ -89,6 +89,6 @@ Engrenamento: distancia entre eixos na caixa 11.350 mm (nominal 64T + 11T: 11.25
   versao 3: 3 furo(s) de marca O1.0 a r 8.1; parede ate o fundo do dente 0.54 mm
   ponta dos dentes a 1.10 mm da pista com pneu de O22
   ponta dos dentes a 1.35 mm da pista com StickyMAX esticado no aro (~O22,5)
-Figuras em mecânica/conferencia/
+Figuras em mecanica/conferencia/
 
 Maior interferencia: 0.349 mm3

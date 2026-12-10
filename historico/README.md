@@ -19,7 +19,7 @@ O branch principal é o `main`. Os outros branches são de sessões anteriores. 
 Já estão inteiros no `main`, então dá para apagar sem perder nada:
 - `claude/vibrant-feynman-stdvz2`: era o padrão até 17/11. Trocar o padrão para `main` antes de apagar.
 - `claude/wizardly-shannon-88f37e`: placa encomendada (v12).
-- `claude/vibrant-hypatia-qzvmuv`: primeira versão de `mecânica/`.
+- `claude/vibrant-hypatia-qzvmuv`: primeira versão de `mecânica/` (hoje `mecanica/`).
 - `ccr-4e7d43a4-bif1wb`: firmware.
 - `claude/confident-gates-8pgim4`: pista TRIF 2024 e análise de L.
 

@@ -748,7 +748,7 @@ ROTULO_MESA = {"gearbox": "caixa D", "gearbox_esquerdo_espelhado": "caixa E", "i
 
 
 def fig_mesas(arq):
-    """Vista de cima das mesas de mecânica/mesas/ (o mesmo arranjo do gerar_pecas.py)."""
+    """Vista de cima das mesas de mecanica/mesas/ (o mesmo arranjo do gerar_pecas.py)."""
     import trimesh
     fig, axs = plt.subplots(1, 4, figsize=(19, 5.6))
     paineis = [(n, gp.arranjar(p)) for n, p in gp.MESAS_FDM.items()]

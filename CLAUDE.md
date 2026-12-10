@@ -41,7 +41,7 @@ Seguidor de linha **RUSH - SATURN** para uma competição baseada no regulamento
 - Divergência em aberto: `firmware/teste_barra/barra.h` usa os canais 4–15 do mux; o Gerber de `hardware/barra_v1` indica 2–13. O firmware segue o teste de bancada (`MAPA_MUX` em `config.h`).
 
 ## Mecânica (17/11/2026)
-- Base de **1,6 mm** (pedido na JLC) e barra V1 de **1,6 mm** (medida pelo Erick). Guia em `mecânica/README.md`; análise em `mecânica/SUPORTE_BARRA_V1.md`.
+- Base de **1,6 mm** (pedido na JLC) e barra V1 de **1,6 mm** (medida pelo Erick). Guia em `mecanica/README.md`; análise em `mecanica/SUPORTE_BARRA_V1.md`.
 - STL gerados por `ferramentas/pecas_3d/gerar_pecas.py`; conferência 3D com o `.epro` do v12 em `ferramentas/pecas_3d/conferir_montagem.py`. A presilha sem braço de baixo e a conferência de parafusos e alturas vieram do repositório do perseguidor.
 - Peças adaptadas:
   - presilha de trás sem braço de baixo, com a parede na borda x = ±50 (a do perseguidor);
@@ -51,17 +51,17 @@ Seguidor de linha **RUSH - SATURN** para uma competição baseada no regulamento
   - bloco da transversal com rebaixo para a asa;
   - placa de sucção com rebaixo para as cabeças dos pés. O fundo de 0,2 mm isola as vias PWMA_D5/PWMB_D6/GND.
 - Barra a 63,14 mm entre furos (L = 107,1), ajustável na vareta. Barra a 3,4 mm da pista; QRE de marca a 0,7 mm; cabeças de parafuso a 0,6–0,8 mm (pneu de ~22 mm, não medido).
-- O Erick tem só PLA e PETG (sem filamento com fibra de carbono). PETG nas peças sob aperto ou perto de motor; PLA nos aros. Tabela em `mecânica/README.md`.
-- Os STL ficam separados por material em `mecânica/stl/PETG/`, `mecânica/stl/PLA/` e `mecânica/stl/RESINA/`; quem decide a pasta são os conjuntos `PLA` e `RESINA` em `gerar_pecas.py`.
+- O Erick tem só PLA e PETG (sem filamento com fibra de carbono). PETG nas peças sob aperto ou perto de motor; PLA nos aros. Tabela em `mecanica/README.md`.
+- Os STL ficam separados por material em `mecanica/stl/PETG/`, `mecanica/stl/PLA/` e `mecanica/stl/RESINA/`; quem decide a pasta são os conjuntos `PLA` e `RESINA` em `gerar_pecas.py`.
 - Todos os STL saem na posição de impressão, sem suporte. `stl/PLA/gabarito_base_teste.stl` é uma base de teste (contorno e furos do v12, asas cortadas) para montar a ventoinha e as caixas antes da placa.
-- **Em aberto:** o cubo da hélice tem furo de Ø3,4, e o eixo do 1020 tem 1,2 mm. Hipótese: pinhão 11T prensado no eixo e cravado no cubo. Ver "Primeira impressão" em `mecânica/README.md`.
+- **Em aberto:** o cubo da hélice tem furo de Ø3,4, e o eixo do 1020 tem 1,2 mm. Hipótese: pinhão 11T prensado no eixo e cravado no cubo. Ver "Primeira impressão" em `mecanica/README.md`.
 - Rodas (18/11/2026):
   - pneu StickyMAX 22 mm da RoboCore (Ø22 × 15, furo de Ø12) no `wheel_rim.stl` do EVA-RT;
   - engrenagem de 64 dentes (módulo 0,3) impressa em resina, presa nos 6 pinos do aro (Ø3,09 × 2,0, raio 5,45). São 3 versões em `stl/RESINA/`, de justa a folgada, marcadas com 1, 2 ou 3 furos: imprimir 3 de cada na mesma leva e escolher no teste das caixas. Elas cobrem o deslocamento de perfil desconhecido do pinhão (0 ou +0,33; a caixa tem a distância sem folga para +0,33), o encolhimento do PETG e o engorde da resina. Antes da resina, o Erick confere o pinhão (11 dentes, ~3,8 ou ~4,0 mm no paquímetro);
   - eixo fixo = parafuso M2 × 30, com 2 buchas (`bead.stl`) por roda apertando o anel interno dos rolamentos;
   - distância entre o motor e o eixo na caixa: 11,35 mm (nominal 11,25).
-- Varetas: o Erick não tem as de carbono. **Não imprimir:** o esqui é o apoio da frente do robô (~0,5 N por vareta, em balanço de 54–63 mm), e a base fica a 0,6–0,8 mm da pista. Impressa em PETG, a vareta fletiria 3,5–5,5 mm e a base arrastaria; filamento com fibra de carbono não resolve (1,3–2,1 mm). Servem carbono (1 m basta), fibra de vidro maciça (0,17–0,26 mm) ou alumínio (agulha de tricô de alumínio de 3,0 mm, achada em armarinho, para não depender de encomenda); inox e barra roscada M3 servem, mas pesam 14–20 g. Tabela em `mecânica/README.md` ("Ferragens").
-- Impressão: duas mesas de PETG (uma de teste curta e o resto; as peças de `stl/PLA/` também saem em PETG) e uma leva de resina com as 9 engrenagens. Os arquivos prontos ficam em `mecânica/mesas/`: 3MF com um objeto por peça, posicionados para uma mesa de 180 × 180 mm, e um STL com as 9 engrenagens. O `gerar_pecas.py` refaz esses arquivos (`MESA_TESTE`, `MESA_RESTO`).
+- Varetas: o Erick não tem as de carbono. **Não imprimir:** o esqui é o apoio da frente do robô (~0,5 N por vareta, em balanço de 54–63 mm), e a base fica a 0,6–0,8 mm da pista. Impressa em PETG, a vareta fletiria 3,5–5,5 mm e a base arrastaria; filamento com fibra de carbono não resolve (1,3–2,1 mm). Servem carbono (1 m basta), fibra de vidro maciça (0,17–0,26 mm) ou alumínio (agulha de tricô de alumínio de 3,0 mm, achada em armarinho, para não depender de encomenda); inox e barra roscada M3 servem, mas pesam 14–20 g. Tabela em `mecanica/README.md` ("Ferragens").
+- Impressão: duas mesas de PETG (uma de teste curta e o resto; as peças de `stl/PLA/` também saem em PETG) e uma leva de resina com as 9 engrenagens. Os arquivos prontos ficam em `mecanica/mesas/`: 3MF com um objeto por peça, posicionados para uma mesa de 180 × 180 mm, e um STL com as 9 engrenagens. O `gerar_pecas.py` refaz esses arquivos (`MESA_TESTE`, `MESA_RESTO`).
 - Nada foi impresso nem testado fisicamente.
 
 ## Próximos passos
@@ -80,12 +80,13 @@ Branch principal: `main`. Os branches antigos e o que cada um tem estão listado
 |---|---|
 | `hardware/placa_base/` | placa encomendada (v12), Gerber final, BOM, `historico/` com v4 a v10 |
 | `hardware/barra_v1/` | Gerber da barra de sensores V1 (1,6 mm) |
-| `mecânica/` | mesas prontas para imprimir (`mesas/`), STL avulsos por material (`stl/PETG/`, `stl/PLA/`, `stl/RESINA/`), guia de montagem, análise do suporte da barra e figuras da conferência 3D |
+| `mecanica/` | mesas prontas para imprimir (`mesas/`), STL avulsos por material (`stl/PETG/`, `stl/PLA/`, `stl/RESINA/`), guia de montagem, análise do suporte da barra e figuras da conferência 3D |
 | `estudo_de_caso/` | simulações das marcas do TRIF (`06_estudo_consolidado/`, `07_firmware_e_geometria/`) e chassi asa de gaivota (`08_chassi_asa_de_gaivota/`: `PINOS.md`, lista de capacitores e resistores, scripts de cada versão em `codigo/v4_epro/`, entradas do Erick em `codigo/v4_epro/entradas/`) |
 | `firmware/` | `seguidor/` (firmware do robô), `testes/` (simulador do controle com as pistas TRIF 2025/2024), `teste_barra/` (teste de bancada da barra no ESP32-C3) |
 | `ferramentas/` | `pecas_3d/` (STL e conferência 3D) e `bom_epro.py` |
 | `historico/` | antes do layout: decisões de 02–04/11, contorno B, esquemático KiCad rev 1.0 com o gerador (`esquematico_kicad_rev1.0/gerador/`), figura do BT |
 | `referencias/` | regulamento do TRIF 2026 (seguidor) e cópia do repositório EVA-RT (sem as fotos grandes): `eva-rt/pcb_files/EVA_RT.eprj` abre no EasyEDA Pro |
+| `docs/` | documentação da confecção em Markdown (vira PDF no Overleaf), com `imagens/` para as fotos. Nomes de arquivo sem acento |
 
 ## Formato .epro (para os scripts)
 - É um zip de linhas JSON, com coordenadas em mil (× 0,0254 = mm).

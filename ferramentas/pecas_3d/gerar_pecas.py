@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Monta a pasta mecânica/stl/ do seguidor RUSH - SATURN v12 (base e barra V1 de
+"""Monta a pasta mecanica/stl/ do seguidor RUSH - SATURN v12 (base e barra V1 de
 1,6 mm): patim da barra V1, presilhas da vareta, placa de succao com folga para as
 cabecas dos parafusos e os STL do EVA-RT que sao impressos como estao (mais a caixa
 de reducao espelhada).
@@ -19,7 +19,7 @@ Referencial LOCAL das pecas (o mesmo dos STL originais, que e o de impressao):
     +y = para cima
     +z = ao longo da vareta, para a frente (a peca e impressa com z para cima)
 
-Uso:  python3 gerar_pecas.py            # grava em mecânica/stl/
+Uso:  python3 gerar_pecas.py            # grava em mecanica/stl/
       python3 gerar_pecas.py --conferir # so reconstroi os originais e compara
 Requer: numpy, manifold3d e trimesh (ver requisitos.txt).
 """
@@ -35,7 +35,7 @@ import numpy as np
 from manifold3d import CrossSection, Manifold, set_circular_segments
 
 RAIZ = Path(__file__).resolve().parents[2]
-MECANICA = RAIZ / "mecânica"
+MECANICA = RAIZ / "mecanica"
 SAIDA = MECANICA / "stl"   # uma subpasta por filamento: stl/PETG/ e stl/PLA/
 ORIGINAIS = RAIZ / "referencias" / "eva-rt" / "3d_models"
 EPRO = RAIZ / "hardware" / "placa_base" / "ProPrj_RUSH - SATURN - v12_2026-11-15.epro"
@@ -77,7 +77,7 @@ PES_SUCCAO_STL = [(sx * 15.556, 27.5 + sy * 15.556) for sx in (-1, 1) for sy in 
 D_REBAIXO = 4.4            # cabeca M2 de O3,8 + folga
 FUNDO_REBAIXO = 0.2        # plastico que fica entre a cabeca e a base (isola as vias)
 
-# Filamento de cada peca (so PLA e PETG; ver mecânica/README.md, "Material").
+# Filamento de cada peca (so PLA e PETG; ver mecanica/README.md, "Material").
 # PETG: sob aperto de parafuso ou perto de motor. PLA: aro (alojamento do
 # rolamento mais preciso) e pecas sem esforco.
 PLA = {"wheel_rim.stl", "battery_holder.stl", "bead.stl", "gabarito_base_teste.stl"}

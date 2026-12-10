@@ -51,3 +51,11 @@ for nome,fn in C:
     t,(w,h)=colocar(ler(fn),x,y); objs2.append((nome,t)); x+=w+GAP
 salvar_3mf('mecânica/mesas/mesa_coroas_e_caixas_PLA.3mf',objs2); salvar_stl('mecânica/mesas/mesa_coroas_e_caixas_PLA.stl',objs2)
 print('tudo', [round(v,1) for v in bbox([tri for _,t in objs2 for tri in t])])
+# 3 pares (2 de cada versao): o robo usa 2 coroas iguais
+objs3=[];x=0
+for nome,fn in G:
+    t0=ler(fn)
+    t,(w,h)=colocar(t0,x,0); objs3.append((nome+'_a',t))
+    t,_=colocar(t0,x,h+GAP); objs3.append((nome+'_b',t)); x+=w+GAP
+salvar_3mf('mecânica/mesas/mesa_coroas_3pares_PLA.3mf',objs3); salvar_stl('mecânica/mesas/mesa_coroas_3pares_PLA.stl',objs3)
+print('3 pares', [round(v,1) for v in bbox([tri for _,t in objs3 for tri in t])])

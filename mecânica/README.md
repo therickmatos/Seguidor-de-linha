@@ -383,4 +383,4 @@ Se mudar a distância entre furos ou a espessura da barra, rodar de novo o `conf
 - Encaixe dos motores 1020 nas caixas de redução e na carcaça.
 - Comprimento da vareta traseira e posição do apoio da bateria com a GNB 350 mAh.
 - Módulo HC-05 em pé na J4: a conferência vê só a barra fêmea, não o módulo.
-- Impressão (10/12/2026): todas as peças de PETG (mesas 1 e 2) foram impressas. Ainda não registrados: as conferências da tabela de impressões (motor, M2, rolamento, presilhas, patim), as engrenagens de resina e qualquer teste de funcionamento.
+- Impressão (10/12/2026): todas as peças de PETG (mesas 1 e 2) foram impressas. As engrenagens de resina **não foram impressas**: sem elas as rodas não giram com o motor. Ainda não registrados: as conferências da tabela de impressões (motor, M2, rolamento, presilhas, patim) e qualquer teste de funcionamento.

@@ -35,27 +35,28 @@ def salvar_3mf(fn,objs):
         z.writestr('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>')
         z.writestr('_rels/.rels','<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>')
         z.writestr('3D/3dmodel.model',model)
-S='mecânica/stl/'
-G=[('coroa_1_justa',S+'RESINA/engrenagem_64T_m0.3_1_justa.stl'),('coroa_2_media',S+'RESINA/engrenagem_64T_m0.3_2_media.stl'),('coroa_3_folgada',S+'RESINA/engrenagem_64T_m0.3_3_folgada.stl')]
-C=[('caixa_direita',S+'PETG/gearbox.stl'),('caixa_esquerda',S+'PETG/gearbox_esquerdo_espelhado.stl')]
-GAP=5
-# so coroas
-objs=[];x=0
-for nome,fn in G:
-    t,(w,h)=colocar(ler(fn),x,0); objs.append((nome,t)); x+=w+GAP
-salvar_3mf('mecânica/mesas/mesa_coroas_PLA.3mf',objs); salvar_stl('mecânica/mesas/mesa_coroas_PLA.stl',objs)
-print('coroas', [round(v,1) for v in bbox([tri for _,t in objs for tri in t])])
-# coroas + caixas
-objs2=list(objs); y=max(bbox(t)[3] for _,t in objs)+GAP; x=0
-for nome,fn in C:
-    t,(w,h)=colocar(ler(fn),x,y); objs2.append((nome,t)); x+=w+GAP
-salvar_3mf('mecânica/mesas/mesa_coroas_e_caixas_PLA.3mf',objs2); salvar_stl('mecânica/mesas/mesa_coroas_e_caixas_PLA.stl',objs2)
-print('tudo', [round(v,1) for v in bbox([tri for _,t in objs2 for tri in t])])
-# 3 pares (2 de cada versao): o robo usa 2 coroas iguais
-objs3=[];x=0
-for nome,fn in G:
-    t0=ler(fn)
-    t,(w,h)=colocar(t0,x,0); objs3.append((nome+'_a',t))
-    t,_=colocar(t0,x,h+GAP); objs3.append((nome+'_b',t)); x+=w+GAP
-salvar_3mf('mecânica/mesas/mesa_coroas_3pares_PLA.3mf',objs3); salvar_stl('mecânica/mesas/mesa_coroas_3pares_PLA.stl',objs3)
-print('3 pares', [round(v,1) for v in bbox([tri for _,t in objs3 for tri in t])])
+if __name__ == '__main__':
+    S='mecânica/stl/'
+    G=[('coroa_1_justa',S+'RESINA/engrenagem_64T_m0.3_1_justa.stl'),('coroa_2_media',S+'RESINA/engrenagem_64T_m0.3_2_media.stl'),('coroa_3_folgada',S+'RESINA/engrenagem_64T_m0.3_3_folgada.stl')]
+    C=[('caixa_direita',S+'PETG/gearbox.stl'),('caixa_esquerda',S+'PETG/gearbox_esquerdo_espelhado.stl')]
+    GAP=5
+    # so coroas
+    objs=[];x=0
+    for nome,fn in G:
+        t,(w,h)=colocar(ler(fn),x,0); objs.append((nome,t)); x+=w+GAP
+    salvar_3mf('mecânica/mesas/mesa_coroas_PLA.3mf',objs); salvar_stl('mecânica/mesas/mesa_coroas_PLA.stl',objs)
+    print('coroas', [round(v,1) for v in bbox([tri for _,t in objs for tri in t])])
+    # coroas + caixas
+    objs2=list(objs); y=max(bbox(t)[3] for _,t in objs)+GAP; x=0
+    for nome,fn in C:
+        t,(w,h)=colocar(ler(fn),x,y); objs2.append((nome,t)); x+=w+GAP
+    salvar_3mf('mecânica/mesas/mesa_coroas_e_caixas_PLA.3mf',objs2); salvar_stl('mecânica/mesas/mesa_coroas_e_caixas_PLA.stl',objs2)
+    print('tudo', [round(v,1) for v in bbox([tri for _,t in objs2 for tri in t])])
+    # 3 pares (2 de cada versao): o robo usa 2 coroas iguais
+    objs3=[];x=0
+    for nome,fn in G:
+        t0=ler(fn)
+        t,(w,h)=colocar(t0,x,0); objs3.append((nome+'_a',t))
+        t,_=colocar(t0,x,h+GAP); objs3.append((nome+'_b',t)); x+=w+GAP
+    salvar_3mf('mecânica/mesas/mesa_coroas_3pares_PLA.3mf',objs3); salvar_stl('mecânica/mesas/mesa_coroas_3pares_PLA.stl',objs3)
+    print('3 pares', [round(v,1) for v in bbox([tri for _,t in objs3 for tri in t])])
